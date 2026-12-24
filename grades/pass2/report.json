@@ -107,8 +107,8 @@
     "line": 50
    },
    "quote": "`iav` has no category -1; it uses -9999 for no data.",
-   "fact": "/nodes/2/legend_checks",
-   "evidence": "True in the data (measured: 0 rows with any iav_MM_cat = -1) and visible in table:columns category lists, but the guide gives no query beside it although its root promises one for measured claims.",
+   "fact": null,
+   "evidence": "True in the data (measured with DuckDB, not in facts.json: 0 of 189,984 non-null iav_MM_cat values are -1), but the guide gives no query beside it although its root promises one for measured claims.",
    "fix": "Add a one-line count query that returns 0."
   },
   {
