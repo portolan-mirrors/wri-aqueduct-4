@@ -1,0 +1,25 @@
+{
+ "zip": {
+  "url": "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip",
+  "etag": "612e5aeca7f46f8a60888a39b5ed5ca6-16",
+  "last_modified": "2023-08-07T16:11:26Z",
+  "content_length": 261527511
+ },
+ "data_page_zip_links": [
+  "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip"
+ ],
+ "documents": {
+  "technical_note": {
+   "url": "https://files.wri.org/d8/s3fs-public/2023-08/aqueduct-40-technical-note.pdf",
+   "content_length": 4746842,
+   "sha256": "bb55ea20f39c4272dea87b1089725900ffbf45673709c18cb0dab8d361a97ae5"
+  },
+  "data_dictionary": {
+   "url": "https://raw.githubusercontent.com/wri/Aqueduct40/7a836ec90a3530ecebd844a3f20e09eacfae2017/data_dictionary_water-risk-atlas.md",
+   "content_length": 11999,
+   "sha256": "2e74e523d788fdd10b70cd76052d7a18a5dc4821c74461bfe7bae63468405b6b"
+  }
+ },
+ "synced": "2026-12-24T21:57:00Z",
+ "checked": "2026-12-24T22:02:06Z"
+}

@@ -1,0 +1,58 @@
+{
+  "version": 8,
+  "name": "Aqueduct 4.0 baseline-annual: Baseline water stress",
+  "metadata": {
+    "portolan:collection": "baseline-annual"
+  },
+  "sources": {
+    "baseline-annual": {
+      "type": "vector",
+      "url": "pmtiles://../baseline-annual.pmtiles",
+      "attribution": "World Resources Institute (WRI), Aqueduct 4.0, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "water-stress",
+      "type": "fill",
+      "source": "baseline-annual",
+      "source-layer": "baseline-annual",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "bws_label"
+          ],
+          "No Data",
+          "#5c5c5c",
+          "Arid and Low Water Use",
+          "#9e9e9e",
+          "Low (<10%)",
+          "#fef0d9",
+          "Low - Medium (10-20%)",
+          "#fdcc8a",
+          "Medium - High (20-40%)",
+          "#fc8d59",
+          "High (40-80%)",
+          "#d7301f",
+          "Extremely High (>80%)",
+          "#7f0000",
+          "#d0d0d0"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "water-stress-outline",
+      "type": "line",
+      "source": "baseline-annual",
+      "source-layer": "baseline-annual",
+      "minzoom": 5,
+      "paint": {
+        "line-color": "rgba(60,60,60,0.35)",
+        "line-width": 0.3
+      }
+    }
+  ]
+}

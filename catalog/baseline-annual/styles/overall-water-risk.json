@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "Aqueduct 4.0 baseline-annual: Overall water risk (default weights)",
+  "metadata": {
+    "portolan:collection": "baseline-annual"
+  },
+  "sources": {
+    "baseline-annual": {
+      "type": "vector",
+      "url": "pmtiles://../baseline-annual.pmtiles",
+      "attribution": "World Resources Institute (WRI), Aqueduct 4.0, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "overall-water-risk",
+      "type": "fill",
+      "source": "baseline-annual",
+      "source-layer": "baseline-annual",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "w_awr_def_tot_label"
+          ],
+          "No data",
+          "#5c5c5c",
+          "Low (0-1)",
+          "#fcfbfd",
+          "Low - Medium (1-2)",
+          "#dadaeb",
+          "Medium - High (2-3)",
+          "#9e9ac8",
+          "High (3-4)",
+          "#6a51a3",
+          "Extremely High (4-5)",
+          "#3f007d",
+          "#d0d0d0"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "overall-water-risk-outline",
+      "type": "line",
+      "source": "baseline-annual",
+      "source-layer": "baseline-annual",
+      "minzoom": 5,
+      "paint": {
+        "line-color": "rgba(60,60,60,0.35)",
+        "line-width": 0.3
+      }
+    }
+  ]
+}

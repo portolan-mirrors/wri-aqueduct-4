@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "Aqueduct 4.0 future-annual: Seasonal variability 2050, business as usual",
+  "metadata": {
+    "portolan:collection": "future-annual"
+  },
+  "sources": {
+    "future-annual": {
+      "type": "vector",
+      "url": "pmtiles://../future-annual.pmtiles",
+      "attribution": "World Resources Institute (WRI), Aqueduct 4.0, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "seasonal-variability-2050-bau",
+      "type": "fill",
+      "source": "future-annual",
+      "source-layer": "future-annual",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "bau50_sv_x_l"
+          ],
+          "No Data",
+          "#5c5c5c",
+          "Low (<0.33)",
+          "#f7fbff",
+          "Low - Medium (0.33-0.66)",
+          "#c6dbef",
+          "Medium - High (0.66-1.00)",
+          "#6baed6",
+          "High (1.00-1.33)",
+          "#2171b5",
+          "Extremely High (>1.33)",
+          "#08306b",
+          "#d0d0d0"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "seasonal-variability-2050-bau-outline",
+      "type": "line",
+      "source": "future-annual",
+      "source-layer": "future-annual",
+      "minzoom": 5,
+      "paint": {
+        "line-color": "rgba(60,60,60,0.35)",
+        "line-width": 0.3
+      }
+    }
+  ]
+}

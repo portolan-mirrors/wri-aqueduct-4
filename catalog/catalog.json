@@ -2,16 +2,24 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "wri-aqueduct-4",
+  "title": "WRI Aqueduct 4.0 water risk indicators",
+  "description": "Mirror of the [World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 global water risk indicators: baseline annual, baseline monthly and future (2030, 2050, 2080) projections for HydroBASINS level 6 sub-basins, as GeoParquet with PMTiles map tiles and data-driven styles. Converted from WRI's [data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with values unchanged, under CC BY 4.0. Start with the [agent guide](AGENTS.md).",
+  "updated": "2026-12-24T21:57:00Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "WRI Aqueduct 4.0 water risk indicators"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/wri-aqueduct-4/catalog.json",
+      "type": "application/json",
+      "title": "WRI Aqueduct 4.0 water risk indicators"
     },
     {
       "rel": "describedby",
@@ -26,14 +34,64 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Water drop over the five water stress classes (not a WRI logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.wri.org/data/aqueduct-global-maps-40-data",
+      "type": "text/html",
+      "title": "WRI data page: Aqueduct 4.0 global maps data (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "child",
+      "href": "./baseline-annual/collection.json",
+      "type": "application/json",
+      "title": "Aqueduct 4.0 baseline annual water risk"
+    },
+    {
+      "rel": "child",
+      "href": "./baseline-monthly/collection.json",
+      "type": "application/json",
+      "title": "Aqueduct 4.0 baseline monthly water risk"
+    },
+    {
+      "rel": "child",
+      "href": "./future-annual/collection.json",
+      "type": "application/json",
+      "title": "Aqueduct 4.0 future annual water risk projections"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/wri-aqueduct-4/catalog.json",
+      "type": "text/html",
+      "title": "WRI Aqueduct 4.0 water risk indicators in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/wri-aqueduct-4",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
+      "href": "https://github.com/portolan-mirrors/wri-aqueduct-4/issues",
+      "type": "text/html",
       "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/wri-aqueduct-4",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ]
 }

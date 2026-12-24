@@ -1,0 +1,1461 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "baseline-annual",
+  "title": "Aqueduct 4.0 baseline annual water risk",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Aqueduct",
+    "WRI",
+    "water risk",
+    "HydroBASINS",
+    "sub-basin",
+    "global",
+    "license:open",
+    "baseline",
+    "annual",
+    "water stress",
+    "flood risk",
+    "drought risk",
+    "groundwater",
+    "water quality"
+  ],
+  "providers": [
+    {
+      "name": "World Resources Institute (WRI)",
+      "description": "Produces Aqueduct and publishes the Aqueduct 4.0 water risk data download.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.wri.org/aqueduct"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the Aqueduct 4.0 download to GeoParquet and PMTiles, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/wri-aqueduct-4",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "World Resources Institute (WRI), Aqueduct 4.0",
+  "sci:citation": "Kuzma, S., M.F.P. Bierkens, S. Lakshman, T. Luo, L. Saccoccia, E. H. Sutanudjaja, and R. Van Beek. 2023. “Aqueduct 4.0: Updated decision-relevant global water risk indicators.” Technical Note. Washington, DC: World Resources Institute. Available online at: doi.org/10.46830/writn.23.00061.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -89.999986,
+          180.0,
+          83.658333
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1979-01-01T00:00:00Z",
+          "2019-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-24T21:57:00Z",
+  "wri:source_updated": "2023-08-07T16:11:26Z",
+  "assets": {
+    "data": {
+      "href": "./baseline-annual.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Aqueduct 4.0 baseline annual water risk, GeoParquet (sub-basin polygons, all columns)",
+      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 means no data.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 132816941,
+      "file:checksum": "1220649b1cc2e0598b972e81282cefe41cd3a290ceda55b42306f1368c662f245a6e",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 68506
+    },
+    "pmtiles": {
+      "href": "./baseline-annual.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Aqueduct 4.0 baseline annual water risk, PMTiles (layer: baseline-annual; identifiers and labels)",
+      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries the identifier and label columns only; query the GeoParquet for the rest.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 164258835,
+      "file:checksum": "122094a941443ed79a334147e79605bf3726f0f974e089a0d1b24137ea8763bcd22e",
+      "pmtiles:layers": [
+        "baseline-annual"
+      ]
+    },
+    "style-water-stress": {
+      "href": "./styles/water-stress.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Baseline water stress",
+      "description": "Category of `bws_label`: the ratio of total water demand to available renewable supply. Pale yellow is low (<10%), dark red is extremely high (>80%). Grey is arid and low water use, dark grey is no data.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1335,
+      "file:checksum": "1220e80c83c3cf499e1afcdbea5f21c7113ac0db1c4f81a53f53c3363b2b1d1f22c2"
+    },
+    "style-overall-water-risk": {
+      "href": "./styles/overall-water-risk.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Overall water risk (default weights)",
+      "description": "Category of `w_awr_def_tot_label`: all 13 indicators combined with WRI's default weights, then remapped by quantile to five classes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1304,
+      "file:checksum": "12207c7836d6ad545c58cde2210603119936a50cc6537af868428f9842fa80601495"
+    },
+    "style-riverine-flood-risk": {
+      "href": "./styles/riverine-flood-risk.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Riverine flood risk",
+      "description": "Category of `rfr_label`: the share of the population expected to be affected by riverine floods in an average year, from 0 to 1 in 1,000 up to more than 1 in 100.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1367,
+      "file:checksum": "1220d3520b2880735a0433a608c0a6247e1fa3599859e5b647b67ac4ae3fb4dea135"
+    },
+    "style-drought-risk": {
+      "href": "./styles/drought-risk.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Drought risk",
+      "description": "Category of `drr_label`: drought hazard, exposure and vulnerability combined, on WRI's low to high scale (five classes of 0.2).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1270,
+      "file:checksum": "1220d5acbb0c1354fa8f7287cfdf68547566ed610ca33ce288fcfddc13cead1f5abf"
+    },
+    "style-groundwater-table-decline": {
+      "href": "./styles/groundwater-table-decline.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Groundwater table decline",
+      "description": "Category of `gtd_label`: average decline of the groundwater table, 1990-2014, from rising (<0 cm/y) to over 8 cm/y. Dark grey is an insignificant trend.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1332,
+      "file:checksum": "122010b677ffe19227c224dc9cf37d8249e94a7f5b9df4383efc50242557b33f3dd6"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Aqueduct 4.0 baseline annual water risk: default style over a light basemap",
+      "description": "Whole-world render of the default style.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 459722,
+      "file:checksum": "12206c6fb91b35055cd37613595b4b42f0a423d526d8ad2f176a326df56462cf24ab"
+    },
+    "source": {
+      "href": "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip",
+      "type": "application/zip",
+      "title": "WRI Aqueduct 4.0 water risk data download (zip: CSV tables, FileGDB, README.xlsx)",
+      "description": "The upstream file this collection was converted from, at WRI.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 261527511,
+      "file:checksum": "1220bd3ed2bce88d6ff1b89191632ad134a2436e1e1d49599382f23a04d513624fc3"
+    },
+    "technical-note": {
+      "href": "https://files.wri.org/d8/s3fs-public/2023-08/aqueduct-40-technical-note.pdf",
+      "type": "application/pdf",
+      "title": "Aqueduct 4.0 technical note (WRI, August 2023)",
+      "description": "Kuzma et al. 2023. Defines every indicator, its unit, its category thresholds and its limitations, and the industry weights.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 4746842,
+      "file:checksum": "1220bb55ea20f39c4272dea87b1089725900ffbf45673709c18cb0dab8d361a97ae5"
+    },
+    "data-dictionary": {
+      "href": "https://raw.githubusercontent.com/wri/Aqueduct40/7a836ec90a3530ecebd844a3f20e09eacfae2017/data_dictionary_water-risk-atlas.md",
+      "type": "text/markdown",
+      "title": "Aqueduct 4.0 water risk atlas data dictionary (WRI, GitHub)",
+      "description": "WRI's column naming scheme for the baseline annual, baseline monthly and future annual tables, at wri/Aqueduct40 commit 7a836ec.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 11999,
+      "file:checksum": "12202e74e523d788fdd10b70cd76052d7a18a5dc4821c74461bfe7bae63468405b6b"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "WRI Aqueduct 4.0 water risk indicators"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "WRI Aqueduct 4.0 water risk indicators"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-annual/collection.json",
+      "type": "application/json",
+      "title": "Aqueduct 4.0 baseline annual water risk"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.wri.org/data/aqueduct-global-maps-40-data",
+      "type": "text/html",
+      "title": "WRI data page: Aqueduct 4.0 global maps data (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "license",
+      "href": "https://github.com/wri/Aqueduct40/blob/master/LICENSE.txt",
+      "type": "text/html",
+      "title": "WRI's licence statement for Aqueduct 4.0 (wri/Aqueduct40 LICENSE.txt)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.46830/writn.23.00061",
+      "type": "text/html",
+      "title": "Kuzma et al. 2023, Aqueduct 4.0 technical note (DOI)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./baseline-annual.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Aqueduct 4.0 baseline annual water risk, PMTiles (layer: baseline-annual)",
+      "pmtiles:layers": [
+        "baseline-annual"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-annual/collection.json",
+      "type": "text/html",
+      "title": "Aqueduct 4.0 baseline annual water risk in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/wri-aqueduct-4",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/wri-aqueduct-4/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/wri-aqueduct-4",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 68506,
+  "table:columns": [
+    {
+      "name": "string_id",
+      "type": "string",
+      "description": "Source column. Unique key of the geometry: `<pfaf_id>-<gid_1>-<aqid>`, with `None` for a missing part. The geometry is the union of a hydrological sub-basin, a province and a groundwater aquifer."
+    },
+    {
+      "name": "aq30_id",
+      "type": "int64",
+      "description": "Source column. Unique numeric key of the geometry. Join key to WRI's own files."
+    },
+    {
+      "name": "pfaf_id",
+      "type": "int64",
+      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections."
+    },
+    {
+      "name": "gid_1",
+      "type": "string",
+      "description": "Source column. GADM level-1 (province) id: ISO 3166-1 alpha-3 code then numbers, for example `EGY.11_1`. `None` where the polygon is outside any province."
+    },
+    {
+      "name": "aqid",
+      "type": "int64",
+      "description": "Source column. WHYMAP groundwater aquifer id. -9999 where the polygon is outside any aquifer."
+    },
+    {
+      "name": "gid_0",
+      "type": "string",
+      "description": "Source column. ISO 3166-1 alpha-3 country code from GADM."
+    },
+    {
+      "name": "name_0",
+      "type": "string",
+      "description": "Source column. Country or territory name from GADM."
+    },
+    {
+      "name": "name_1",
+      "type": "string",
+      "description": "Source column. Province (GADM level 1) name."
+    },
+    {
+      "name": "area_km2",
+      "type": "float64",
+      "description": "Source column. Area of the geometry in km2, as WRI computed it."
+    },
+    {
+      "name": "bws_raw",
+      "type": "float64",
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+    },
+    {
+      "name": "bws_score",
+      "type": "float64",
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "bws_cat",
+      "type": "int32",
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "bws_label",
+      "type": "string",
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "bwd_raw",
+      "type": "float64",
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+    },
+    {
+      "name": "bwd_score",
+      "type": "float64",
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "bwd_cat",
+      "type": "int32",
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "bwd_label",
+      "type": "string",
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "iav_raw",
+      "type": "float64",
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+    },
+    {
+      "name": "iav_score",
+      "type": "float64",
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "iav_cat",
+      "type": "int32",
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "iav_label",
+      "type": "string",
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "sev_raw",
+      "type": "float64",
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: coefficient of variation of the average available water of the 12 months within a year, unitless. -9999 is no data."
+    },
+    {
+      "name": "sev_score",
+      "type": "float64",
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "sev_cat",
+      "type": "int32",
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "sev_label",
+      "type": "string",
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "gtd_raw",
+      "type": "float64",
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). -9999 with label 'Insignificant Trend' where the trend is not significant. -9999 is no data."
+    },
+    {
+      "name": "gtd_score",
+      "type": "float64",
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "gtd_cat",
+      "type": "int32",
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "gtd_label",
+      "type": "string",
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "rfr_raw",
+      "type": "float64",
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: share of the population expected to be affected by riverine flooding in an average year, as a fraction (0.01 = 1 in 100), accounting for flood protection. -9999 is no data."
+    },
+    {
+      "name": "rfr_score",
+      "type": "float64",
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "rfr_cat",
+      "type": "int32",
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "rfr_label",
+      "type": "string",
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "cfr_raw",
+      "type": "float64",
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: share of the population expected to be affected by coastal flooding in an average year, as a fraction. 0 with label 'No Risk' (category -1) where there is no coastal flood hazard. -9999 is no data."
+    },
+    {
+      "name": "cfr_score",
+      "type": "float64",
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "cfr_cat",
+      "type": "int32",
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "cfr_label",
+      "type": "string",
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "drr_raw",
+      "type": "float64",
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: drought risk index from 0 to 1 (hazard x exposure x vulnerability, after Carrao et al. 2016, period 2000-2014). -9999 is no data."
+    },
+    {
+      "name": "drr_score",
+      "type": "float64",
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "drr_cat",
+      "type": "int32",
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "drr_label",
+      "type": "string",
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "ucw_raw",
+      "type": "float64",
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Raw value. Unit: share of domestic wastewater that is connected to a sewerage system and not treated to at least primary level, as a fraction. -1 with label 'No to Low Wastewater Collected' (category -1). -9999 is no data."
+    },
+    {
+      "name": "ucw_score",
+      "type": "float64",
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "ucw_cat",
+      "type": "int32",
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "ucw_label",
+      "type": "string",
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "cep_raw",
+      "type": "float64",
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Raw value. Unit: indicator of coastal eutrophication potential (ICEP) in kg C-equivalent per km2 per day; above 0 means nitrogen or phosphorus in excess of silica. -9999 is no data."
+    },
+    {
+      "name": "cep_score",
+      "type": "float64",
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "cep_cat",
+      "type": "int32",
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "cep_label",
+      "type": "string",
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "udw_raw",
+      "type": "float64",
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Raw value. Unit: share of the population using unimproved or surface drinking water, as a fraction. -9999 is no data."
+    },
+    {
+      "name": "udw_score",
+      "type": "float64",
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "udw_cat",
+      "type": "int32",
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "udw_label",
+      "type": "string",
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "usa_raw",
+      "type": "float64",
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Raw value. Unit: share of the population using unimproved sanitation or open defecation, as a fraction. -9999 is no data."
+    },
+    {
+      "name": "usa_score",
+      "type": "float64",
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "usa_cat",
+      "type": "int32",
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "usa_label",
+      "type": "string",
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "rri_raw",
+      "type": "float64",
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Raw value. Unit: peak RepRisk country ESG risk index for the country, from 0 to 100. -9999 is no data."
+    },
+    {
+      "name": "rri_score",
+      "type": "float64",
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+    },
+    {
+      "name": "rri_cat",
+      "type": "int32",
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "rri_label",
+      "type": "string",
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_def_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_def_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_def_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Default industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Default industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_def_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_def_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_def_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_def_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_def_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_def_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_def_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_agr_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_agr_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_agr_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_agr_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_agr_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_agr_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_agr_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_agr_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_agr_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_agr_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_che_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_che_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_che_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_che_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_che_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_che_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_che_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_che_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_che_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_che_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_con_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_con_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_con_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_con_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_con_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_con_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_con_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_con_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_con_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_con_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_elp_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_elp_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_elp_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_elp_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_elp_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_elp_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_elp_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_elp_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_elp_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_elp_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_fnb_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_fnb_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_fnb_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_fnb_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_fnb_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_fnb_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_fnb_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_fnb_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_fnb_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_fnb_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_min_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_min_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_min_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_min_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_min_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_min_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_min_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_min_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_min_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_min_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_ong_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_ong_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_ong_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_ong_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_ong_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_ong_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_ong_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_ong_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_ong_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_ong_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_smc_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_smc_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_smc_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_smc_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_smc_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_smc_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_smc_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_smc_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_smc_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_smc_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "w_awr_tex_qan_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_qan_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_qan_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_tex_qan_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_tex_qal_raw",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_qal_score",
+      "type": "float64",
+      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_qal_cat",
+      "type": "int32",
+      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_tex_qal_label",
+      "type": "string",
+      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_tex_rrr_raw",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_rrr_score",
+      "type": "float64",
+      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_rrr_cat",
+      "type": "int32",
+      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_tex_rrr_label",
+      "type": "string",
+      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_tex_tot_raw",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_tot_score",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Score 0 to 5 after WRI's quantile linear interpolation of the raw composite. -9999 is no data."
+    },
+    {
+      "name": "w_awr_tex_tot_cat",
+      "type": "int32",
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+    },
+    {
+      "name": "w_awr_tex_tot_label",
+      "type": "string",
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+    },
+    {
+      "name": "w_awr_tex_tot_weight_fraction",
+      "type": "float64",
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Fraction (0 to 1) of the total weight that indicators with data contribute; below 1 where some indicators have no data."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Source column. Polygon in OGC:CRS84 (longitude, latitude). Repaired with ST_MakeValid where the source polygon was invalid."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. Bounding box of `geometry` (GeoParquet 1.1 covering). Null for an empty polygon."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "Aqueduct 4.0 baseline-annual: Drought risk",
+  "metadata": {
+    "portolan:collection": "baseline-annual"
+  },
+  "sources": {
+    "baseline-annual": {
+      "type": "vector",
+      "url": "pmtiles://../baseline-annual.pmtiles",
+      "attribution": "World Resources Institute (WRI), Aqueduct 4.0, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "drought-risk",
+      "type": "fill",
+      "source": "baseline-annual",
+      "source-layer": "baseline-annual",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "drr_label"
+          ],
+          "No Data",
+          "#5c5c5c",
+          "Low (0.0-0.2)",
+          "#ffffd4",
+          "Low - Medium (0.2-0.4)",
+          "#fed98e",
+          "Medium (0.4-0.6)",
+          "#fe9929",
+          "Medium - High (0.6-0.8)",
+          "#cc4c02",
+          "High (0.8-1.0)",
+          "#662506",
+          "#d0d0d0"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "drought-risk-outline",
+      "type": "line",
+      "source": "baseline-annual",
+      "source-layer": "baseline-annual",
+      "minzoom": 5,
+      "paint": {
+        "line-color": "rgba(60,60,60,0.35)",
+        "line-width": 0.3
+      }
+    }
+  ]
+}
