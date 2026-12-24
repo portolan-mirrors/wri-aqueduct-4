@@ -4,7 +4,7 @@
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as stated by WRI in [LICENSE.txt](https://github.com/wri/Aqueduct40/blob/master/LICENSE.txt). Attribution: World Resources Institute (WRI), Aqueduct 4.0.
 
-[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 baseline water stress, water depletion and interannual variability for each of the 12 months, for the current baseline (1979-2019). Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.
+[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 baseline water stress, water depletion and interannual variability for each of the 12 months, for the current baseline (1979-2019). Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.
 
 ## What the data describes
 
@@ -42,7 +42,7 @@ WHERE bws_07_cat = 4 AND bws_01_cat = 0;
 | `water-stress-january` | Water stress in January | `bws_01_label` | -1: Arid and Low Water Use; 0: Low (<10%); 1: Low - Medium (10-20%); 2: Medium - High (20-40%); 3: High (40-80%); 4: Extremely High (>80%) |
 | `water-depletion-august` | Water depletion in August | `bwd_08_label` | -1: Arid and Low Water Use; 0: Low (<5%); 1: Low - Medium (5-25%); 2: Medium - High (25-50%); 3: High (50-75%); 4: Extremely High (>75%) |
 
-Colours: grey is category -1 (for example arid and low water use), dark grey is -9999 (no data), light grey a polygon with no value.
+Colours: grey is category -1 (for example arid and low water use), dark grey is category -9999 (no data, except in groundwater table decline, where it is 'Insignificant Trend'), light grey a polygon with no value.
 
 ## Known limitations
 

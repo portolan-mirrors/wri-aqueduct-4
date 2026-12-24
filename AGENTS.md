@@ -28,13 +28,16 @@ from WRI's technical note or data dictionary, or measured with the query beside 
 ### Rebuild by hand
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt 'rashid>=0.5.2,<0.6.0' pillow
-# also needs gpio (geoparquet-io 1.8.0) and tippecanoe 2.82 on PATH
-.venv/bin/python tools/build_data.py --work ../wri-aqueduct-4-work
-.venv/bin/python tools/thumbnail.py --data-dir ../wri-aqueduct-4-work/publish   # chiitiler running
-.venv/bin/python tools/make_catalog.py --data-dir ../wri-aqueduct-4-work/publish
-python3 tests/run_all.py
-QUERY_DATA_DIR=../wri-aqueduct-4-work/publish .venv/bin/python tests/test_queries.py
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt 'rashid>=0.5.2,<0.6.0' pillow pyflakes
+npm install --global stac-node-validator@2.0.0
+# also needs gpio (uv tool install geoparquet-io==1.8.0) and tippecanoe 2.82 on PATH
+export PATH="$PWD/.venv/bin:$PATH"
+python tools/build_data.py --work ../wri-aqueduct-4-work
+python tools/thumbnail.py --data-dir ../wri-aqueduct-4-work/publish   # chiitiler running
+python tools/make_catalog.py --data-dir ../wri-aqueduct-4-work/publish
+# The data files are not under catalog/, so the link gate skips their hrefs:
+CI_LIGHT=1 python tests/run_all.py
+QUERY_DATA_DIR=../wri-aqueduct-4-work/publish python tests/test_queries.py
 ```
 
 ### How the catalog publishes

@@ -4,7 +4,7 @@
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as stated by WRI in [LICENSE.txt](https://github.com/wri/Aqueduct40/blob/master/LICENSE.txt). Attribution: World Resources Institute (WRI), Aqueduct 4.0.
 
-[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 projected available blue water, gross water demand, water stress, water depletion, interannual variability and seasonal variability for 2030, 2050 and 2080 under three CMIP6 scenarios (optimistic SSP1-2.6, business as usual SSP3-7.0, pessimistic SSP5-8.5), each the median of five climate models. Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.
+[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 projected available blue water, gross water demand, water stress, water depletion, interannual variability and seasonal variability for 2030, 2050 and 2080 under three CMIP6 scenarios (optimistic SSP1-2.6, business as usual SSP3-7.0, pessimistic SSP5-8.5), each the median of five climate models. Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.
 
 ## What the data describes
 
@@ -60,7 +60,7 @@ ORDER BY category NULLS LAST;
 | `water-stress-2030-optimistic` | Water stress 2030, optimistic | `opt30_ws_x_l` | -1: Arid and low water use; 0: Low (<10%); 1: Low-medium (10-20%); 2: Medium-high (20-40%); 3: High (40-80%); 4: Extremely high (>80%) |
 | `seasonal-variability-2050-bau` | Seasonal variability 2050, business as usual | `bau50_sv_x_l` | -9999: No Data; 0: Low (<0.33); 1: Low - Medium (0.33-0.66); 2: Medium - High (0.66-1.00); 3: High (1.00-1.33); 4: Extremely High (>1.33) |
 
-Colours: grey is category -1 (for example arid and low water use), dark grey is -9999 (no data), light grey a polygon with no value.
+Colours: grey is category -1 (for example arid and low water use), dark grey is category -9999 (no data, except in groundwater table decline, where it is 'Insignificant Trend'), light grey a polygon with no value.
 
 ## Known limitations
 

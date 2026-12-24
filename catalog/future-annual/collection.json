@@ -9,7 +9,7 @@
   ],
   "id": "future-annual",
   "title": "Aqueduct 4.0 future annual water risk projections",
-  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 projected available blue water, gross water demand, water stress, water depletion, interannual variability and seasonal variability for 2030, 2050 and 2080 under three CMIP6 scenarios (optimistic SSP1-2.6, business as usual SSP3-7.0, pessimistic SSP5-8.5), each the median of five climate models. Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 projected available blue water, gross water demand, water stress, water depletion, interannual variability and seasonal variability for 2030, 2050 and 2080 under three CMIP6 scenarios (optimistic SSP1-2.6, business as usual SSP3-7.0, pessimistic SSP5-8.5), each the median of five climate models. Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
   "license": "CC-BY-4.0",
   "keywords": [
     "Aqueduct",
@@ -76,7 +76,7 @@
       "href": "./future-annual.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Aqueduct 4.0 future annual water risk projections, GeoParquet (sub-basin polygons, all columns)",
-      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 means no data.",
+      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 is no data in most columns; table:columns gives each column's special values.",
       "roles": [
         "data"
       ],
@@ -88,13 +88,13 @@
     "pmtiles": {
       "href": "./future-annual.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Aqueduct 4.0 future annual water risk projections, PMTiles (layer: future-annual; identifiers and labels)",
-      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries the identifier and label columns only; query the GeoParquet for the rest.",
+      "title": "Aqueduct 4.0 future annual water risk projections, PMTiles (layer: future-annual; identifiers, categories, labels)",
+      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries these columns only: `pfaf_id`, `bau30_ws_x_l`, `bau50_ws_x_l`, `bau80_ws_x_l`, `opt30_ws_x_l`, `opt50_ws_x_l`, `opt80_ws_x_l`, `pes30_ws_x_l`, `pes50_ws_x_l`, `pes80_ws_x_l`, `bau30_wd_x_l`, `bau50_wd_x_l`, `bau80_wd_x_l`, `opt30_wd_x_l`, `opt50_wd_x_l`, `opt80_wd_x_l`, `pes30_wd_x_l`, `pes50_wd_x_l`, `pes80_wd_x_l`, `bau30_iv_x_l`, `bau50_iv_x_l`, `bau80_iv_x_l`, `opt30_iv_x_l`, `opt50_iv_x_l`, `opt80_iv_x_l`, `pes30_iv_x_l`, `pes50_iv_x_l`, `pes80_iv_x_l`, `bau30_sv_x_l`, `bau50_sv_x_l`, `bau80_sv_x_l`, `opt30_sv_x_l`, `opt50_sv_x_l`, `opt80_sv_x_l`, `pes30_sv_x_l`, `pes50_sv_x_l`, `pes80_sv_x_l`, `bau50_ws_x_c`, `pes80_ws_x_c`, `opt30_ws_x_c`, `bau50_sv_x_c`. Query the GeoParquet for the rest.",
       "roles": [
         "visual"
       ],
-      "file:size": 94272974,
-      "file:checksum": "12205b28303b57c62f55a2d4a1e28c352ad708d8844b6e33791b108e80bf74df3ac2",
+      "file:size": 94272971,
+      "file:checksum": "1220d0761a057cccddd929636ec8aba4a639a5de93fb43318da0e4d6fc5f17f6378d",
       "pmtiles:layers": [
         "future-annual"
       ]
@@ -288,907 +288,907 @@
     {
       "name": "pfaf_id",
       "type": "int64",
-      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections."
+      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections. -9999 in baseline-annual for pieces outside every sub-basin (mostly Antarctica)."
     },
     {
       "name": "bau30_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "bau30_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "bau50_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "bau50_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "bau80_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "bau80_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "opt30_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "opt30_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "opt50_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "opt50_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "opt80_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "opt80_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "pes30_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "pes30_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "pes50_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "pes50_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "pes80_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. -9999 is no data; null where WRI gives no value."
+      "description": "Available blue water, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
     },
     {
       "name": "pes80_ba_x_l",
       "type": "string",
-      "description": "Available blue water, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Available blue water, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "bau30_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "bau30_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "bau50_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "bau50_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "bau80_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "bau80_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "opt30_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "opt30_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "opt50_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "opt50_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "opt80_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "opt80_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "pes30_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "pes30_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "pes50_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "pes50_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "pes80_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. -9999 is no data; null where WRI gives no value."
+      "description": "Gross water demand, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
     },
     {
       "name": "pes80_ww_x_l",
       "type": "string",
-      "description": "Gross water demand, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Gross water demand, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Label as WRI writes it."
     },
     {
       "name": "bau30_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau50_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau80_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt30_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt50_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt80_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes30_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes50_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes80_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_ws_x_s",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and low water use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_ws_x_c",
       "type": "int32",
-      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and low water use'; 0 = 'Low (<10%)'; 1 = 'Low-medium (10-20%)'; 2 = 'Medium-high (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely high (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_ws_x_l",
       "type": "string",
-      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau30_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau50_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau80_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt30_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt50_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt80_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes30_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes50_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes80_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). -9999 is no data; null where WRI gives no value."
+      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_wd_x_s",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_wd_x_c",
       "type": "int32",
-      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_wd_x_l",
       "type": "string",
-      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau30_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau50_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau80_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt30_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt50_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt80_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes30_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes50_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes80_iv_x_r",
       "type": "float64",
-      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_iv_x_s",
       "type": "float64",
-      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_iv_x_c",
       "type": "int32",
-      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_iv_x_l",
       "type": "string",
-      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau30_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau50_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bau80_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt30_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt50_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "opt80_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes30_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes50_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "pes80_sv_x_r",
       "type": "float64",
-      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI gives no value."
+      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: coefficient of variation within a year, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_sv_x_s",
       "type": "float64",
-      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_sv_x_c",
       "type": "int32",
-      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category from -1 to 4, -9999 no data, null where WRI gives no value."
+      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_sv_x_l",
       "type": "string",
-      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "geometry",

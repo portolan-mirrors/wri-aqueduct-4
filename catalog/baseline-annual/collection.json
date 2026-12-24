@@ -9,7 +9,7 @@
   ],
   "id": "baseline-annual",
   "title": "Aqueduct 4.0 baseline annual water risk",
-  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
   "license": "CC-BY-4.0",
   "keywords": [
     "Aqueduct",
@@ -77,25 +77,25 @@
       "href": "./baseline-annual.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Aqueduct 4.0 baseline annual water risk, GeoParquet (sub-basin polygons, all columns)",
-      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 means no data.",
+      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 is no data in most columns; table:columns gives each column's special values.",
       "roles": [
         "data"
       ],
-      "file:size": 132816941,
-      "file:checksum": "1220649b1cc2e0598b972e81282cefe41cd3a290ceda55b42306f1368c662f245a6e",
+      "file:size": 132818849,
+      "file:checksum": "1220b223eaba281f67adfe98bdb4addd8af8f1f24de05dfc1538eb63c415f6987563",
       "table:primary_geometry": "geometry",
       "table:row_count": 68506
     },
     "pmtiles": {
       "href": "./baseline-annual.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Aqueduct 4.0 baseline annual water risk, PMTiles (layer: baseline-annual; identifiers and labels)",
-      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries the identifier and label columns only; query the GeoParquet for the rest.",
+      "title": "Aqueduct 4.0 baseline annual water risk, PMTiles (layer: baseline-annual; identifiers, categories, labels)",
+      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries these columns only: `string_id`, `pfaf_id`, `name_0`, `name_1`, `bws_label`, `bwd_label`, `iav_label`, `sev_label`, `gtd_label`, `rfr_label`, `cfr_label`, `drr_label`, `ucw_label`, `cep_label`, `udw_label`, `usa_label`, `rri_label`, `w_awr_def_qan_label`, `w_awr_def_qal_label`, `w_awr_def_rrr_label`, `w_awr_def_tot_label`, `bws_cat`, `w_awr_def_tot_cat`, `rfr_cat`, `drr_cat`, `gtd_cat`. Query the GeoParquet for the rest.",
       "roles": [
         "visual"
       ],
-      "file:size": 164258835,
-      "file:checksum": "122094a941443ed79a334147e79605bf3726f0f974e089a0d1b24137ea8763bcd22e",
+      "file:size": 164258801,
+      "file:checksum": "12204720a749fee038cb20e4b618e89939f9bef3f74603f935a009003b3096a5424c",
       "pmtiles:layers": [
         "baseline-annual"
       ]
@@ -295,7 +295,7 @@
     {
       "name": "string_id",
       "type": "string",
-      "description": "Source column. Unique key of the geometry: `<pfaf_id>-<gid_1>-<aqid>`, with `None` for a missing part. The geometry is the union of a hydrological sub-basin, a province and a groundwater aquifer."
+      "description": "Source column. Unique key of the geometry: `<pfaf_id>-<gid_1>-<aqid>`. Where a part is missing, `string_id` spells it `None` (the `gid_1` column holds the string '-9999' and `aqid` -9999 there). The geometry is the union of a hydrological sub-basin, a province and a groundwater aquifer."
     },
     {
       "name": "aq30_id",
@@ -305,12 +305,12 @@
     {
       "name": "pfaf_id",
       "type": "int64",
-      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections."
+      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections. -9999 in baseline-annual for pieces outside every sub-basin (mostly Antarctica)."
     },
     {
       "name": "gid_1",
       "type": "string",
-      "description": "Source column. GADM level-1 (province) id: ISO 3166-1 alpha-3 code then numbers, for example `EGY.11_1`. `None` where the polygon is outside any province."
+      "description": "Source column. GADM level-1 (province) id: ISO 3166-1 alpha-3 code then numbers, for example `EGY.11_1`. The string '-9999' where the polygon is outside any province."
     },
     {
       "name": "aqid",
@@ -320,12 +320,12 @@
     {
       "name": "gid_0",
       "type": "string",
-      "description": "Source column. ISO 3166-1 alpha-3 country code from GADM."
+      "description": "Source column. ISO 3166-1 alpha-3 country code from GADM. Null outside any country."
     },
     {
       "name": "name_0",
       "type": "string",
-      "description": "Source column. Country or territory name from GADM."
+      "description": "Source column. Country or territory name from GADM. Null outside any country."
     },
     {
       "name": "name_1",
@@ -345,17 +345,17 @@
     {
       "name": "bws_score",
       "type": "float64",
-      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; the score of category -1 ('Arid and Low Water Use') is a placeholder, not a score."
     },
     {
       "name": "bws_cat",
       "type": "int32",
-      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'."
     },
     {
       "name": "bws_label",
       "type": "string",
-      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_raw",
@@ -365,17 +365,17 @@
     {
       "name": "bwd_score",
       "type": "float64",
-      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; the score of category -1 ('Arid and Low Water Use') is a placeholder, not a score."
     },
     {
       "name": "bwd_cat",
       "type": "int32",
-      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'."
     },
     {
       "name": "bwd_label",
       "type": "string",
-      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_raw",
@@ -385,17 +385,17 @@
     {
       "name": "iav_score",
       "type": "float64",
-      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "iav_cat",
       "type": "int32",
-      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'."
     },
     {
       "name": "iav_label",
       "type": "string",
-      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "sev_raw",
@@ -405,37 +405,37 @@
     {
       "name": "sev_score",
       "type": "float64",
-      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "sev_cat",
       "type": "int32",
-      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.33)'; 1 = 'Low - Medium (0.33-0.66)'; 2 = 'Medium - High (0.66-1.00)'; 3 = 'High (1.00-1.33)'; 4 = 'Extremely High (>1.33)'."
     },
     {
       "name": "sev_label",
       "type": "string",
-      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Seasonal variability (Physical risk quantity, last updated in Aqueduct 4.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "gtd_raw",
       "type": "float64",
-      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). -9999 with label 'Insignificant Trend' where the trend is not significant. -9999 is no data."
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). Where the trend is not significant, score and category are -9999 with label 'Insignificant Trend' and the raw column holds the measured trend or -9999 (9,831 of the 60,240 such rows). -9999 marks category -9999, 'Insignificant Trend', which is a result, not missing data."
     },
     {
       "name": "gtd_score",
       "type": "float64",
-      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 marks category -9999, 'Insignificant Trend', which is a result, not missing data."
     },
     {
       "name": "gtd_cat",
       "type": "int32",
-      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'Insignificant Trend'; 0 = 'Low (<0 cm/y)'; 1 = 'Low - Medium (0-2 cm/y)'; 2 = 'Medium - High (2-4 cm/y)'; 3 = 'High (4-8 cm/y)'; 4 = 'Extremely High (>8 cm/y)'."
     },
     {
       "name": "gtd_label",
       "type": "string",
-      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "rfr_raw",
@@ -445,17 +445,17 @@
     {
       "name": "rfr_score",
       "type": "float64",
-      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "rfr_cat",
       "type": "int32",
-      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (0 to 1 in 1,000)'; 1 = 'Low - Medium (1 in 1,000 to 2 in 1,000)'; 2 = 'Medium - High (2 in 1,000 to 6 in 1,000)'; 3 = 'High (6 in 1,000 to 1 in 100)'; 4 = 'Extremely High (more than 1 in 100)'."
     },
     {
       "name": "rfr_label",
       "type": "string",
-      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Riverine flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "cfr_raw",
@@ -465,17 +465,17 @@
     {
       "name": "cfr_score",
       "type": "float64",
-      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; the score of category -1 ('No Risk') is a placeholder, not a score."
     },
     {
       "name": "cfr_cat",
       "type": "int32",
-      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; -1 = 'No Risk'; 0 = 'Low (0 to 9 in 1,000,000)'; 1 = 'Low - Medium (9 in 1,000,000 to 7 in 100,000)'; 2 = 'Medium - High (7 in 100,000 to 3 in 10,000)'; 3 = 'High (3 in 10,000 to 2 in 1,000)'; 4 = 'Extremely High (more than 2 in 1,000)'."
     },
     {
       "name": "cfr_label",
       "type": "string",
-      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Coastal flood risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "drr_raw",
@@ -485,17 +485,17 @@
     {
       "name": "drr_score",
       "type": "float64",
-      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "drr_cat",
       "type": "int32",
-      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (0.0-0.2)'; 1 = 'Low - Medium (0.2-0.4)'; 2 = 'Medium (0.4-0.6)'; 3 = 'Medium - High (0.6-0.8)'; 4 = 'High (0.8-1.0)'."
     },
     {
       "name": "drr_label",
       "type": "string",
-      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Drought risk (Physical risk quantity, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "ucw_raw",
@@ -505,17 +505,17 @@
     {
       "name": "ucw_score",
       "type": "float64",
-      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; the score of category -1 ('No to Low Wastewater Collected') is a placeholder, not a score."
     },
     {
       "name": "ucw_cat",
       "type": "int32",
-      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; -1 = 'No to Low Wastewater Collected'; 0 = 'Low (<30%)'; 1 = 'Low - Medium (30-60%)'; 2 = 'Medium - High (60-90%)'; 3 = 'High (90-100%)'; 4 = 'Extremely High (100%)'."
     },
     {
       "name": "ucw_label",
       "type": "string",
-      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Untreated connected wastewater (Physical risk quality, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "cep_raw",
@@ -525,17 +525,17 @@
     {
       "name": "cep_score",
       "type": "float64",
-      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "cep_cat",
       "type": "int32",
-      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<-5)'; 1 = 'Low - Medium (-5 to 0)'; 2 = 'Medium - High (0 to 1)'; 3 = 'High (1 to 5)'; 4 = 'Extremely High (>5)'."
     },
     {
       "name": "cep_label",
       "type": "string",
-      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Coastal eutrophication potential (Physical risk quality, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "udw_raw",
@@ -545,17 +545,17 @@
     {
       "name": "udw_score",
       "type": "float64",
-      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "udw_cat",
       "type": "int32",
-      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<2.5%)'; 1 = 'Low - Medium (2.5-5%)'; 2 = 'Medium - High (5-10%)'; 3 = 'High (10-20%)'; 4 = 'Extremely High (>20%)'."
     },
     {
       "name": "udw_label",
       "type": "string",
-      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Unimproved/no drinking water (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "usa_raw",
@@ -565,17 +565,17 @@
     {
       "name": "usa_score",
       "type": "float64",
-      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "usa_cat",
       "type": "int32",
-      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<2.5%)'; 1 = 'Low - Medium (2.5-5%)'; 2 = 'Medium - High (5-10%)'; 3 = 'High (10-20%)'; 4 = 'Extremely High (>20%)'."
     },
     {
       "name": "usa_label",
       "type": "string",
-      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Unimproved/no sanitation (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "rri_raw",
@@ -585,17 +585,17 @@
     {
       "name": "rri_score",
       "type": "float64",
-      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data."
     },
     {
       "name": "rri_cat",
       "type": "int32",
-      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<25%)'; 1 = 'Low - Medium (25-50%)'; 2 = 'Medium - High (50-60%)'; 3 = 'High (60-75%)'; 4 = 'Extremely High (>75%)'."
     },
     {
       "name": "rri_label",
       "type": "string",
-      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Peak RepRisk country ESG risk index (Regulatory and reputational risk, last updated in Aqueduct 3.0). Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_def_qan_raw",
@@ -610,12 +610,12 @@
     {
       "name": "w_awr_def_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_def_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Default industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_def_qal_raw",
@@ -630,12 +630,12 @@
     {
       "name": "w_awr_def_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Default industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_def_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Default industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_def_rrr_raw",
@@ -650,12 +650,12 @@
     {
       "name": "w_awr_def_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_def_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Default industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_def_tot_raw",
@@ -670,12 +670,12 @@
     {
       "name": "w_awr_def_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Default industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_def_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Default industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Default industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_def_tot_weight_fraction",
@@ -695,12 +695,12 @@
     {
       "name": "w_awr_agr_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_agr_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Agriculture industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_agr_qal_raw",
@@ -715,12 +715,12 @@
     {
       "name": "w_awr_agr_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_agr_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Agriculture industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_agr_rrr_raw",
@@ -735,12 +735,12 @@
     {
       "name": "w_awr_agr_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_agr_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Agriculture industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_agr_tot_raw",
@@ -755,12 +755,12 @@
     {
       "name": "w_awr_agr_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_agr_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Agriculture industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_agr_tot_weight_fraction",
@@ -780,12 +780,12 @@
     {
       "name": "w_awr_che_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_che_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Chemicals industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_che_qal_raw",
@@ -800,12 +800,12 @@
     {
       "name": "w_awr_che_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_che_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Chemicals industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_che_rrr_raw",
@@ -820,12 +820,12 @@
     {
       "name": "w_awr_che_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_che_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Chemicals industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_che_tot_raw",
@@ -840,12 +840,12 @@
     {
       "name": "w_awr_che_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_che_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Chemicals industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_che_tot_weight_fraction",
@@ -865,12 +865,12 @@
     {
       "name": "w_awr_con_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_con_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Construction Materials industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_con_qal_raw",
@@ -885,12 +885,12 @@
     {
       "name": "w_awr_con_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_con_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Construction Materials industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_con_rrr_raw",
@@ -905,12 +905,12 @@
     {
       "name": "w_awr_con_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_con_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Construction Materials industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_con_tot_raw",
@@ -925,12 +925,12 @@
     {
       "name": "w_awr_con_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_con_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Construction Materials industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_con_tot_weight_fraction",
@@ -950,12 +950,12 @@
     {
       "name": "w_awr_elp_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_elp_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Electric Power industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_elp_qal_raw",
@@ -970,12 +970,12 @@
     {
       "name": "w_awr_elp_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_elp_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Electric Power industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_elp_rrr_raw",
@@ -990,12 +990,12 @@
     {
       "name": "w_awr_elp_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_elp_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Electric Power industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_elp_tot_raw",
@@ -1010,12 +1010,12 @@
     {
       "name": "w_awr_elp_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_elp_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Electric Power industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_elp_tot_weight_fraction",
@@ -1035,12 +1035,12 @@
     {
       "name": "w_awr_fnb_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_fnb_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Food & Beverage industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_fnb_qal_raw",
@@ -1055,12 +1055,12 @@
     {
       "name": "w_awr_fnb_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_fnb_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Food & Beverage industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_fnb_rrr_raw",
@@ -1075,12 +1075,12 @@
     {
       "name": "w_awr_fnb_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_fnb_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Food & Beverage industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_fnb_tot_raw",
@@ -1095,12 +1095,12 @@
     {
       "name": "w_awr_fnb_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_fnb_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Food & Beverage industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_fnb_tot_weight_fraction",
@@ -1120,12 +1120,12 @@
     {
       "name": "w_awr_min_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_min_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Mining industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_min_qal_raw",
@@ -1140,12 +1140,12 @@
     {
       "name": "w_awr_min_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_min_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Mining industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_min_rrr_raw",
@@ -1160,12 +1160,12 @@
     {
       "name": "w_awr_min_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_min_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Mining industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_min_tot_raw",
@@ -1180,12 +1180,12 @@
     {
       "name": "w_awr_min_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Mining industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_min_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Mining industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Mining industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_min_tot_weight_fraction",
@@ -1205,12 +1205,12 @@
     {
       "name": "w_awr_ong_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_ong_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Oil & Gas industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_ong_qal_raw",
@@ -1225,12 +1225,12 @@
     {
       "name": "w_awr_ong_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_ong_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Oil & Gas industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_ong_rrr_raw",
@@ -1245,12 +1245,12 @@
     {
       "name": "w_awr_ong_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_ong_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Oil & Gas industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_ong_tot_raw",
@@ -1265,12 +1265,12 @@
     {
       "name": "w_awr_ong_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_ong_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Oil & Gas industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_ong_tot_weight_fraction",
@@ -1290,12 +1290,12 @@
     {
       "name": "w_awr_smc_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_smc_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Semiconductor industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_smc_qal_raw",
@@ -1310,12 +1310,12 @@
     {
       "name": "w_awr_smc_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_smc_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Semiconductor industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_smc_rrr_raw",
@@ -1330,12 +1330,12 @@
     {
       "name": "w_awr_smc_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_smc_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Semiconductor industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_smc_tot_raw",
@@ -1350,12 +1350,12 @@
     {
       "name": "w_awr_smc_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_smc_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Semiconductor industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_smc_tot_weight_fraction",
@@ -1375,12 +1375,12 @@
     {
       "name": "w_awr_tex_qan_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_tex_qan_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quantity, Textile industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_tex_qal_raw",
@@ -1395,12 +1395,12 @@
     {
       "name": "w_awr_tex_qal_cat",
       "type": "int32",
-      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_tex_qal_label",
       "type": "string",
-      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, physical risk quality, Textile industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_tex_rrr_raw",
@@ -1415,12 +1415,12 @@
     {
       "name": "w_awr_tex_rrr_cat",
       "type": "int32",
-      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_tex_rrr_label",
       "type": "string",
-      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, regulatory and reputational risk, Textile industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_tex_tot_raw",
@@ -1435,12 +1435,12 @@
     {
       "name": "w_awr_tex_tot_cat",
       "type": "int32",
-      "description": "Grouped water risk, overall water risk, Textile industry weighting. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No data'; 0 = 'Low (0-1)'; 1 = 'Low - Medium (1-2)'; 2 = 'Medium - High (2-3)'; 3 = 'High (3-4)'; 4 = 'Extremely High (4-5)'."
     },
     {
       "name": "w_awr_tex_tot_label",
       "type": "string",
-      "description": "Grouped water risk, overall water risk, Textile industry weighting. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Grouped water risk, overall water risk, Textile industry weighting. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "w_awr_tex_tot_weight_fraction",

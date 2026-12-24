@@ -52,8 +52,10 @@ def main() -> int:
         if local:
             sql = sql.replace(PUBLIC, str(Path(local).resolve()) + "/")
         try:
+            # DuckDB parses the block itself, so a ';' inside a string or a
+            # comment is fine; the result is that of the last statement.
             rows = None
-            for stmt in [s for s in sql.split(";") if s.strip()]:
+            for stmt in con.extract_statements(sql):
                 rows = con.execute(stmt).fetchall()
         except Exception as exc:  # noqa: BLE001
             print(f"FAIL  {path}: {exc}".splitlines()[0])
@@ -63,8 +65,15 @@ def main() -> int:
             print(f"FAIL  {path}: no rows\n{sql}")
             failures += 1
             continue
-        if "returns 0" in before and rows[0][0] != 0:
+        zero = "returns 0" in before
+        if zero and rows[0][0] != 0:
             print(f"FAIL  {path}: the prose says this returns 0, it returned {rows[0][0]}")
+            failures += 1
+            continue
+        # A single count that comes back 0 is an empty result in disguise.
+        if not zero and len(rows) == 1 and len(rows[0]) == 1 and rows[0][0] in (0, None):
+            print(f"FAIL  {path}: the single value is {rows[0][0]}; mark it 'returns 0' "
+                  "if that is the documented answer")
             failures += 1
             continue
         print(f"ok    {path}: {len(rows)} row(s), first {rows[0] if rows else None}")

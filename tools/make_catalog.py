@@ -84,7 +84,9 @@ INDICATORS = {
             "a year, unitless"),
     "gtd": ("Groundwater table decline", "Physical risk quantity", "Aqueduct 3.0",
             "average decline of the groundwater table, 1990-2014, in cm/year (negative = "
-            "rising). -9999 with label 'Insignificant Trend' where the trend is not significant"),
+            "rising). Where the trend is not significant, score and category are -9999 with "
+            "label 'Insignificant Trend' and the raw column holds the measured trend or -9999 "
+            "(9,831 of the 60,240 such rows)"),
     "rfr": ("Riverine flood risk", "Physical risk quantity", "Aqueduct 3.0",
             "share of the population expected to be affected by riverine flooding in an "
             "average year, as a fraction (0.01 = 1 in 100), accounting for flood protection"),
@@ -131,35 +133,78 @@ FUTURE_IND = {
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
-NODATA = ("-9999 means no data in every numeric column of this family, with label "
-          "'No Data' (or 'No data').")
+NO_DATA_LABELS = {"No Data", "No data"}
 
 
-def type_desc(kind: str) -> str:
-    return {
-        "raw": "Raw value.",
-        "score": "Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is "
-                 "category 4. -9999 is no data.",
-        "cat": "Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely "
-               "high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged.",
-        "label": "Category label as WRI writes it, including the thresholds, for example "
-                 "'High (40-80%)'.",
-    }[kind]
+def label_column(col: str) -> str | None:
+    """The label column paired with a raw, score or category column."""
+    m = re.fullmatch(r"(.+)_(raw|score|cat|label)", col)
+    if m:
+        return f"{m[1]}_label"
+    m = re.fullmatch(r"(.+_x)_(r|s|c|l)", col)
+    if m:
+        return f"{m[1]}_l"
+    return None
 
 
-def describe(col: str) -> str:
+def categories(prof: list) -> str:
+    """'0 = Low (<10%); ...' from a measured (category, label, count) profile."""
+    parts = [f"{c} = '{lb}'" for c, lb, _ in prof if c is not None]
+    text = "; ".join(parts) + "."
+    if any(c is None for c, _, _ in prof):
+        text += " Null where WRI's table has no value for the polygon."
+    return text
+
+
+def sentinels(prof: list, kind: str) -> str:
+    """What the special values mean in one indicator family, from the data."""
+    neg = {c: lb for c, lb, _ in prof if c is not None and c < 0}
+    nulls = any(c is None for c, _, _ in prof)
+    out = []
+    if -9999 in neg:
+        if neg[-9999] in NO_DATA_LABELS:
+            out.append("-9999 is no data")
+        else:
+            out.append(f"-9999 marks category -9999, '{neg[-9999]}', which is a result, not "
+                       "missing data")
+    if -1 in neg and kind == "score":
+        out.append(f"the score of category -1 ('{neg[-1]}') is a placeholder, not a score")
+    if nulls:
+        out.append("null where WRI's table has no value for the polygon")
+    text = "; ".join(out) + "." if out else ""
+    return text[:1].upper() + text[1:]
+
+
+def type_desc(kind: str, prof: list) -> str:
+    if kind == "cat":
+        return ("Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in "
+                "the data: " + categories(prof))
+    if kind == "label":
+        return ("Category label as WRI writes it, with its thresholds; see the matching "
+                "category column for the values in the data.")
+    if kind == "score":
+        return ("Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is "
+                "category 4). " + sentinels(prof, "score")).strip()
+    return sentinels(prof, "raw")
+
+
+def describe(col: str, labels: dict) -> str:
+    prof = labels.get(label_column(col) or "", [])
     ident = {
-        "string_id": "Unique key of the geometry: `<pfaf_id>-<gid_1>-<aqid>`, with `None` for a "
-                     "missing part. The geometry is the union of a hydrological sub-basin, a "
-                     "province and a groundwater aquifer.",
+        "string_id": "Unique key of the geometry: `<pfaf_id>-<gid_1>-<aqid>`. Where a part is "
+                     "missing, `string_id` spells it `None` (the `gid_1` column holds the string "
+                     "'-9999' and `aqid` -9999 there). The geometry is the union of a "
+                     "hydrological sub-basin, a province and a groundwater aquifer.",
         "aq30_id": "Unique numeric key of the geometry. Join key to WRI's own files.",
         "pfaf_id": "Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key "
-                   "between the three collections.",
+                   "between the three collections. -9999 in baseline-annual for pieces outside "
+                   "every sub-basin (mostly Antarctica).",
         "gid_1": "GADM level-1 (province) id: ISO 3166-1 alpha-3 code then numbers, for "
-                 "example `EGY.11_1`. `None` where the polygon is outside any province.",
+                 "example `EGY.11_1`. The string '-9999' where the polygon is outside any "
+                 "province.",
         "aqid": "WHYMAP groundwater aquifer id. -9999 where the polygon is outside any aquifer.",
-        "gid_0": "ISO 3166-1 alpha-3 country code from GADM.",
-        "name_0": "Country or territory name from GADM.",
+        "gid_0": "ISO 3166-1 alpha-3 country code from GADM. Null outside any country.",
+        "name_0": "Country or territory name from GADM. Null outside any country.",
         "name_1": "Province (GADM level 1) name.",
         "area_km2": "Area of the geometry in km2, as WRI computed it.",
         "fid": "WRI's feature id in the future projections table. Not a join key.",
@@ -169,30 +214,35 @@ def describe(col: str) -> str:
                 "polygon.",
     }
     if col in ident:
-        return "Source column. " + ident[col] if col not in ("bbox",) else "Derived. " + ident[col]
+        return ("Derived. " if col == "bbox" else "Source column. ") + ident[col]
+
+    def raw_desc(unit: str) -> str:
+        return f"Raw value. Unit: {unit}. {type_desc('raw', prof)}".strip()
+
     m = re.fullmatch(r"(bws|bwd|iav|sev|gtd|rfr|cfr|drr|ucw|cep|udw|usa|rri)_(raw|score|cat|label)", col)
     if m:
         name, group, ver, raw = INDICATORS[m[1]]
         d = f"{name} ({group}, last updated in {ver})."
-        return f"{d} {type_desc(m[2])}" + (f" Unit: {raw}. -9999 is no data." if m[2] == "raw" else "")
+        return f"{d} {raw_desc(raw) if m[2] == 'raw' else type_desc(m[2], prof)}"
     m = re.fullmatch(r"(bws|bwd|iav)_(\d\d)_(raw|score|cat|label)", col)
     if m:
         name, _, _, raw = INDICATORS[m[1]]
         d = f"{name} in {MONTHS[int(m[2]) - 1]}, baseline 1979-2019."
-        return f"{d} {type_desc(m[3])}" + (f" Unit: {raw}. -9999 is no data." if m[3] == "raw" else "")
+        return f"{d} {raw_desc(raw) if m[3] == 'raw' else type_desc(m[3], prof)}"
     m = re.fullmatch(r"w_awr_(\w{3})_(qan|qal|rrr|tot)_(raw|score|cat|label|weight_fraction)", col)
     if m:
         w, g, t = WEIGHTS[m[1]], GROUPS[m[2]], m[3]
         d = f"Grouped water risk, {g}, {w} industry weighting."
         if t == "raw":
-            return d + " Raw weighted composite of the indicator scores, 0 to 5. -9999 is no data."
+            return d + " Raw weighted composite of the indicator scores, 0 to 5. " + \
+                type_desc("raw", prof)
         if t == "score":
             return d + (" Score 0 to 5 after WRI's quantile linear interpolation of the raw "
-                        "composite. -9999 is no data.")
+                        "composite. ") + sentinels(prof, "score")
         if t == "weight_fraction":
             return d + (" Fraction (0 to 1) of the total weight that indicators with data "
                         "contribute; below 1 where some indicators have no data.")
-        return f"{d} {type_desc(t)}"
+        return f"{d} {type_desc(t, prof)}"
     m = re.fullmatch(r"(bau|opt|pes)(30|50|80)_(ba|ww|ws|wd|iv|sv)_x_(r|s|c|l)", col)
     if m:
         sc, ssp = SCENARIOS[m[1]]
@@ -202,10 +252,12 @@ def describe(col: str) -> str:
              f"models.")
         t = {"r": "raw", "s": "score", "c": "cat", "l": "label"}[m[4]]
         if t == "raw":
-            return f"{d} Raw value. Unit: {unit}. -9999 is no data; null where WRI gives no value."
-        if t == "cat":
-            return f"{d} Category from -1 to 4, -9999 no data, null where WRI gives no value."
-        return f"{d} {type_desc(t)}"
+            if not prof:  # supply and demand have no categories
+                return f"{d} Raw value. Unit: {unit}. Null where WRI's table has no value."
+            return f"{d} {raw_desc(unit)}"
+        if t == "label" and m[3] in ("ba", "ww"):
+            return f"{d} Label as WRI writes it."
+        return f"{d} {type_desc(t, prof)}"
     raise SystemExit(f"no description for column {col}")
 
 
@@ -333,9 +385,10 @@ COMMON_KEYWORDS = ["Aqueduct", "WRI", "water risk", "HydroBASINS", "sub-basin", 
 
 
 def processing_notes(cid: str, rep: dict) -> str:
-    n = [f"Built by [tools/build_data.py]({REPO}/blob/main/tools/build_data.py) from "
-         f"`{rep['_source']['zip']}` (sha256 `{rep['_source']['zip_sha256']}`)."]
     r = rep[cid]
+    src = r.get("source", rep["_source"])
+    n = [f"Built by [tools/build_data.py]({REPO}/blob/main/tools/build_data.py) from "
+         f"`{src['zip']}` (sha256 `{src['zip_sha256']}`)."]
     n.append(f"Polygons from layer `{next(s['layer'] for s in aq.COLLECTIONS if s['id'] == cid)}` "
              "of the FileGDB in the zip, attributes from the CSV of the same name (WRI's table of "
              "record), joined on "
@@ -406,11 +459,11 @@ def collection_description(cid: str, rep: dict) -> str:
             f"({aq.DATA_PAGE}) with every value unchanged. Methods are in the "
             f"[technical note]({aq.TECH_NOTE_DOI}) and the columns in WRI's "
             f"[data dictionary]({aq.DICTIONARY_URL}). Read the [agent guide](AGENTS.md) "
-            f"before you query: -9999 means no data in most numeric columns.")
+            f"before you query: -9999 means no data in most numeric columns, but not in all.")
 
 
 def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
-                     archives: dict[str, tuple[str, Path]]) -> dict:
+                     archives: dict[str, tuple[str, Path]], refresh: set[str] | None = None) -> dict:
     cid = spec["id"]
     r = rep[cid]
     t = TEXT[cid]
@@ -420,7 +473,9 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
     old_assets = old.get("assets", {})
 
     def finfo(key: str, name: str) -> dict:
-        if data_dir:
+        # Read sizes and checksums from the data dir only for the collections
+        # being republished; the others keep what the bucket serves.
+        if data_dir and (refresh is None or cid in refresh):
             return file_info(data_dir / cid / name)
         if key in old_assets and "file:checksum" in old_assets[key]:
             return {k: old_assets[key][k] for k in ("file:size", "file:checksum")}
@@ -442,7 +497,7 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
             **file_info(spath),
         }
 
-    columns = [{"name": n, "type": col_type(ty), "description": describe(n)}
+    columns = [{"name": n, "type": col_type(ty), "description": describe(n, r["labels"])}
                for n, ty in r["columns"]]
     assets = {
         "data": {
@@ -450,7 +505,8 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
             "type": "application/vnd.apache.parquet",
             "title": f"{t['title']}, GeoParquet (sub-basin polygons, all columns)",
             "description": "Every column of WRI's table, joined to the sub-basin polygons. "
-                           "Hilbert-ordered, with a bbox covering column. -9999 means no data.",
+                           "Hilbert-ordered, with a bbox covering column. -9999 is no data "
+                           "in most columns; table:columns gives each column's special values.",
             "roles": ["data"],
             **finfo("data", f"{cid}.parquet"),
             "table:primary_geometry": "geometry",
@@ -459,10 +515,10 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
         "pmtiles": {
             "href": f"./{cid}.pmtiles",
             "type": "application/vnd.pmtiles",
-            "title": f"{t['title']}, PMTiles (layer: {cid}; identifiers and labels)",
-            "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries the "
-                           "identifier and label columns only; query the GeoParquet for "
-                           "the rest.",
+            "title": f"{t['title']}, PMTiles (layer: {cid}; identifiers, categories, labels)",
+            "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries these "
+                           "columns only: " + ", ".join(f"`{c}`" for c in r["tile_columns"]) +
+                           ". Query the GeoParquet for the rest.",
             "roles": ["visual"],
             **finfo("pmtiles", f"{cid}.pmtiles"),
             "pmtiles:layers": [cid],
@@ -476,6 +532,11 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
             assets[key] = a
     if cid in archives:
         label, path = archives[cid]
+        info = file_info(path)
+        prev = old_assets.get(f"version-{label}")
+        if prev and prev.get("file:checksum") != info["file:checksum"]:
+            raise SystemExit(f"{cid}: version-{label} already records a different file; "
+                             "an archive is never replaced")
         assets[f"version-{label}"] = {
             "href": f"./versions/{label}.parquet",
             "type": "application/vnd.apache.parquet",
@@ -483,7 +544,7 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
             "description": "The GeoParquet this collection served before the sync that "
                            "replaced it. Never overwritten.",
             "roles": ["archive"],
-            **file_info(path),
+            **info,
         }
     if (cdir / "thumbnail.png").exists():
         assets["thumbnail"] = {
@@ -496,7 +557,7 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
         "title": "WRI Aqueduct 4.0 water risk data download (zip: CSV tables, FileGDB, README.xlsx)",
         "description": "The upstream file this collection was converted from, at WRI.",
         "roles": ["source"], "file:size": up["zip"]["content_length"],
-        "file:checksum": "1220" + rep["_source"]["zip_sha256"]}
+        "file:checksum": "1220" + up["zip"].get("sha256", rep["_source"]["zip_sha256"])}
     docs = up["documents"]
     assets["technical-note"] = {
         "href": aq.TECH_NOTE_URL, "type": "application/pdf",
@@ -683,7 +744,7 @@ Every column has a description in `table:columns` in [collection.json](collectio
 
 {legend_table(spec, rep)}
 
-Colours: grey is category -1 (for example arid and low water use), dark grey is -9999 (no data), light grey a polygon with no value.
+Colours: grey is category -1 (for example arid and low water use), dark grey is category -9999 (no data, except in groundwater table decline, where it is 'Insignificant Trend'), light grey a polygon with no value.
 
 ## Known limitations
 
@@ -770,7 +831,10 @@ def main() -> None:
     ap.add_argument("--data-dir", type=Path, help="built files, for sizes and checksums")
     ap.add_argument("--archive", action="append", default=[], metavar="ID:LABEL:PATH",
                     help="record an archived earlier version (tools/sync.py passes this)")
+    ap.add_argument("--refresh", help="with --data-dir: comma-separated collections whose "
+                    "data and PMTiles sizes and checksums to read (default: all)")
     args = ap.parse_args()
+    refresh = set(args.refresh.split(",")) if args.refresh else None
     archives = {}
     for a in args.archive:
         cid, label, path = a.split(":", 2)
@@ -778,7 +842,7 @@ def main() -> None:
     rep = json.loads((ROOT / "tools" / "build_report.json").read_text())
     up = json.loads((ROOT / "tools" / "upstream.json").read_text())
     colls = [build_collection(s, rep, up, args.data_dir.resolve() if args.data_dir else None,
-                              archives)
+                              archives, refresh)
              for s in aq.COLLECTIONS]
     root(colls, up)
     print("catalog written")

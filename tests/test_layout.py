@@ -8,7 +8,9 @@
    test fails if one is missing.
 2. Each collection has a PMTiles link with layers, exactly one default style,
    and a thumbnail.
-3. Every `match` label in every style occurs in the column it reads, measured
+3. The style assets are exactly the styles in tools/aqueduct.py, with the
+   default role where it says so, and every `match` label in every style
+   reached through its asset occurs in the column it reads, measured
    by tools/build_data.py (tools/build_report.json), and every populated label
    has a branch (the legend rule).
 4. The style's label column is in the PMTiles column list.
@@ -36,14 +38,21 @@ def fail(msg: str) -> None:
 
 report = json.loads((ROOT / "tools" / "build_report.json").read_text())
 root = json.loads((ROOT / "catalog" / "catalog.json").read_text())
-children = [link["href"] for link in root["links"] if link["rel"] == "child"]
-if len(children) != len(aq.COLLECTIONS):
-    fail(f"root has {len(children)} child links, expected {len(aq.COLLECTIONS)}")
+children = [(ROOT / "catalog" / link["href"]).resolve()
+            for link in root["links"] if link["rel"] == "child"]
+expected = [(ROOT / "catalog" / s["id"] / "collection.json").resolve() for s in aq.COLLECTIONS]
+if sorted(children) != sorted(expected) or len(set(children)) != len(children):
+    fail(f"root child links {children} are not exactly {expected}")
 
 for spec in aq.COLLECTIONS:
     cid = spec["id"]
-    path = ROOT / "catalog" / cid / "collection.json"
+    # The collection as the root catalog reaches it.
+    path = next((c for c in children if c.parent.name == cid), None)
+    if path is None or not path.exists():
+        continue
     coll = json.loads(path.read_text())
+    if coll.get("id") != cid:
+        fail(f"{path}: id {coll.get('id')!r}, expected {cid!r}")
     assets = coll["assets"]
     items = [link for link in coll["links"] if link["rel"] == "item"]
     data = [k for k, a in assets.items() if "data" in a.get("roles", [])]
@@ -68,8 +77,19 @@ for spec in aq.COLLECTIONS:
         fail(f"{cid}: no thumbnail asset")
 
     rep = report[cid]
+    styles = {k: a for k, a in assets.items() if "style" in a.get("roles", [])}
+    want = {f"style-{st['id']}" for st in spec["styles"]}
+    if set(styles) != want:
+        fail(f"{cid}: style assets {sorted(styles)}, expected {sorted(want)}")
     for st in spec["styles"]:
-        style = json.loads((ROOT / "catalog" / cid / "styles" / f"{st['id']}.json").read_text())
+        asset = styles.get(f"style-{st['id']}")
+        if asset is None:
+            continue
+        if asset["href"] != f"./styles/{st['id']}.json":
+            fail(f"{cid}/{st['id']}: style asset href {asset['href']}")
+        if ("default" in asset["roles"]) != bool(st["default"]):
+            fail(f"{cid}/{st['id']}: default role does not match tools/aqueduct.py")
+        style = json.loads((path.parent / asset["href"]).read_text())
         fill = next(layer for layer in style["layers"] if layer["type"] == "fill")
         expr = fill["paint"]["fill-color"]
         if expr[0] != "match" or expr[1] != ["get", st["label_column"]]:

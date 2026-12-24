@@ -4,7 +4,7 @@
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as stated by WRI in [LICENSE.txt](https://github.com/wri/Aqueduct40/blob/master/LICENSE.txt). Attribution: World Resources Institute (WRI), Aqueduct 4.0.
 
-[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.
+[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.
 
 ## What the data describes
 
@@ -25,7 +25,7 @@ Aqueduct is WRI's global water risk framework. Each indicator is computed from t
 | `bwd` | Baseline water depletion | Physical risk quantity | ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4 |
 | `iav` | Interannual variability | Physical risk quantity | coefficient of variation (standard deviation divided by mean) of available water between years, unitless |
 | `sev` | Seasonal variability | Physical risk quantity | coefficient of variation of the average available water of the 12 months within a year, unitless |
-| `gtd` | Groundwater table decline | Physical risk quantity | average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). -9999 with label 'Insignificant Trend' where the trend is not significant |
+| `gtd` | Groundwater table decline | Physical risk quantity | average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). Where the trend is not significant, score and category are -9999 with label 'Insignificant Trend' and the raw column holds the measured trend or -9999 (9,831 of the 60,240 such rows) |
 | `rfr` | Riverine flood risk | Physical risk quantity | share of the population expected to be affected by riverine flooding in an average year, as a fraction (0.01 = 1 in 100), accounting for flood protection |
 | `cfr` | Coastal flood risk | Physical risk quantity | share of the population expected to be affected by coastal flooding in an average year, as a fraction. 0 with label 'No Risk' (category -1) where there is no coastal flood hazard |
 | `drr` | Drought risk | Physical risk quantity | drought risk index from 0 to 1 (hazard x exposure x vulnerability, after Carrao et al. 2016, period 2000-2014) |
@@ -62,7 +62,7 @@ LIMIT 5;
 | `drought-risk` | Drought risk | `drr_label` | -9999: No Data; 0: Low (0.0-0.2); 1: Low - Medium (0.2-0.4); 2: Medium (0.4-0.6); 3: Medium - High (0.6-0.8); 4: High (0.8-1.0) |
 | `groundwater-table-decline` | Groundwater table decline | `gtd_label` | -9999: Insignificant Trend; 0: Low (<0 cm/y); 1: Low - Medium (0-2 cm/y); 2: Medium - High (2-4 cm/y); 3: High (4-8 cm/y); 4: Extremely High (>8 cm/y) |
 
-Colours: grey is category -1 (for example arid and low water use), dark grey is -9999 (no data), light grey a polygon with no value.
+Colours: grey is category -1 (for example arid and low water use), dark grey is category -9999 (no data, except in groundwater table decline, where it is 'Insignificant Trend'), light grey a polygon with no value.
 
 ## Known limitations
 

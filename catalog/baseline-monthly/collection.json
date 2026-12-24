@@ -9,7 +9,7 @@
   ],
   "id": "baseline-monthly",
   "title": "Aqueduct 4.0 baseline monthly water risk",
-  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 baseline water stress, water depletion and interannual variability for each of the 12 months, for the current baseline (1979-2019). Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns.",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 baseline water stress, water depletion and interannual variability for each of the 12 months, for the current baseline (1979-2019). Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
   "license": "CC-BY-4.0",
   "keywords": [
     "Aqueduct",
@@ -75,7 +75,7 @@
       "href": "./baseline-monthly.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Aqueduct 4.0 baseline monthly water risk, GeoParquet (sub-basin polygons, all columns)",
-      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 means no data.",
+      "description": "Every column of WRI's table, joined to the sub-basin polygons. Hilbert-ordered, with a bbox covering column. -9999 is no data in most columns; table:columns gives each column's special values.",
       "roles": [
         "data"
       ],
@@ -87,13 +87,13 @@
     "pmtiles": {
       "href": "./baseline-monthly.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Aqueduct 4.0 baseline monthly water risk, PMTiles (layer: baseline-monthly; identifiers and labels)",
-      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries the identifier and label columns only; query the GeoParquet for the rest.",
+      "title": "Aqueduct 4.0 baseline monthly water risk, PMTiles (layer: baseline-monthly; identifiers, categories, labels)",
+      "description": "Vector tiles, zoom 0 to 9, for the styles below. Carries these columns only: `pfaf_id`, `bws_01_label`, `bwd_01_label`, `iav_01_label`, `bws_02_label`, `bwd_02_label`, `iav_02_label`, `bws_03_label`, `bwd_03_label`, `iav_03_label`, `bws_04_label`, `bwd_04_label`, `iav_04_label`, `bws_05_label`, `bwd_05_label`, `iav_05_label`, `bws_06_label`, `bwd_06_label`, `iav_06_label`, `bws_07_label`, `bwd_07_label`, `iav_07_label`, `bws_08_label`, `bwd_08_label`, `iav_08_label`, `bws_09_label`, `bwd_09_label`, `iav_09_label`, `bws_10_label`, `bwd_10_label`, `iav_10_label`, `bws_11_label`, `bwd_11_label`, `iav_11_label`, `bws_12_label`, `bwd_12_label`, `iav_12_label`, `bws_07_cat`, `bws_01_cat`, `bwd_08_cat`. Query the GeoParquet for the rest.",
       "roles": [
         "visual"
       ],
-      "file:size": 93178362,
-      "file:checksum": "1220755c53b0e398fb062015118855e8c2a9e1e611910d2fe087b04400aa8a07c3c6",
+      "file:size": 93178360,
+      "file:checksum": "12208be5f1620fc782455059613bc05d9bb3dfc139a18ea3b27b14ec224fdbf29db9",
       "pmtiles:layers": [
         "baseline-monthly"
       ]
@@ -271,727 +271,727 @@
     {
       "name": "pfaf_id",
       "type": "int64",
-      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections."
+      "description": "Source column. Six-digit Pfafstetter code of the HydroBASINS level 6 sub-basin. Join key between the three collections. -9999 in baseline-annual for pieces outside every sub-basin (mostly Antarctica)."
     },
     {
       "name": "bws_01_raw",
       "type": "float64",
-      "description": "Baseline water stress in January, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in January, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_01_score",
       "type": "float64",
-      "description": "Baseline water stress in January, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in January, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_01_cat",
       "type": "int32",
-      "description": "Baseline water stress in January, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in January, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_01_label",
       "type": "string",
-      "description": "Baseline water stress in January, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in January, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_01_raw",
       "type": "float64",
-      "description": "Baseline water depletion in January, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in January, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_01_score",
       "type": "float64",
-      "description": "Baseline water depletion in January, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in January, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_01_cat",
       "type": "int32",
-      "description": "Baseline water depletion in January, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in January, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_01_label",
       "type": "string",
-      "description": "Baseline water depletion in January, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in January, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_01_raw",
       "type": "float64",
-      "description": "Interannual variability in January, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in January, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_01_score",
       "type": "float64",
-      "description": "Interannual variability in January, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in January, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_01_cat",
       "type": "int32",
-      "description": "Interannual variability in January, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in January, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_01_label",
       "type": "string",
-      "description": "Interannual variability in January, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in January, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_02_raw",
       "type": "float64",
-      "description": "Baseline water stress in February, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in February, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_02_score",
       "type": "float64",
-      "description": "Baseline water stress in February, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in February, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_02_cat",
       "type": "int32",
-      "description": "Baseline water stress in February, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in February, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_02_label",
       "type": "string",
-      "description": "Baseline water stress in February, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in February, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_02_raw",
       "type": "float64",
-      "description": "Baseline water depletion in February, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in February, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_02_score",
       "type": "float64",
-      "description": "Baseline water depletion in February, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in February, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_02_cat",
       "type": "int32",
-      "description": "Baseline water depletion in February, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in February, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_02_label",
       "type": "string",
-      "description": "Baseline water depletion in February, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in February, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_02_raw",
       "type": "float64",
-      "description": "Interannual variability in February, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in February, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_02_score",
       "type": "float64",
-      "description": "Interannual variability in February, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in February, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_02_cat",
       "type": "int32",
-      "description": "Interannual variability in February, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in February, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_02_label",
       "type": "string",
-      "description": "Interannual variability in February, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in February, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_03_raw",
       "type": "float64",
-      "description": "Baseline water stress in March, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in March, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_03_score",
       "type": "float64",
-      "description": "Baseline water stress in March, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in March, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_03_cat",
       "type": "int32",
-      "description": "Baseline water stress in March, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in March, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_03_label",
       "type": "string",
-      "description": "Baseline water stress in March, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in March, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_03_raw",
       "type": "float64",
-      "description": "Baseline water depletion in March, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in March, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_03_score",
       "type": "float64",
-      "description": "Baseline water depletion in March, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in March, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_03_cat",
       "type": "int32",
-      "description": "Baseline water depletion in March, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in March, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_03_label",
       "type": "string",
-      "description": "Baseline water depletion in March, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in March, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_03_raw",
       "type": "float64",
-      "description": "Interannual variability in March, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in March, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_03_score",
       "type": "float64",
-      "description": "Interannual variability in March, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in March, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_03_cat",
       "type": "int32",
-      "description": "Interannual variability in March, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in March, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_03_label",
       "type": "string",
-      "description": "Interannual variability in March, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in March, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_04_raw",
       "type": "float64",
-      "description": "Baseline water stress in April, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in April, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_04_score",
       "type": "float64",
-      "description": "Baseline water stress in April, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in April, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_04_cat",
       "type": "int32",
-      "description": "Baseline water stress in April, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in April, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_04_label",
       "type": "string",
-      "description": "Baseline water stress in April, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in April, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_04_raw",
       "type": "float64",
-      "description": "Baseline water depletion in April, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in April, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_04_score",
       "type": "float64",
-      "description": "Baseline water depletion in April, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in April, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_04_cat",
       "type": "int32",
-      "description": "Baseline water depletion in April, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in April, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_04_label",
       "type": "string",
-      "description": "Baseline water depletion in April, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in April, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_04_raw",
       "type": "float64",
-      "description": "Interannual variability in April, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in April, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_04_score",
       "type": "float64",
-      "description": "Interannual variability in April, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in April, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_04_cat",
       "type": "int32",
-      "description": "Interannual variability in April, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in April, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_04_label",
       "type": "string",
-      "description": "Interannual variability in April, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in April, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_05_raw",
       "type": "float64",
-      "description": "Baseline water stress in May, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in May, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_05_score",
       "type": "float64",
-      "description": "Baseline water stress in May, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in May, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_05_cat",
       "type": "int32",
-      "description": "Baseline water stress in May, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in May, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_05_label",
       "type": "string",
-      "description": "Baseline water stress in May, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in May, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_05_raw",
       "type": "float64",
-      "description": "Baseline water depletion in May, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in May, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_05_score",
       "type": "float64",
-      "description": "Baseline water depletion in May, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in May, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_05_cat",
       "type": "int32",
-      "description": "Baseline water depletion in May, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in May, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_05_label",
       "type": "string",
-      "description": "Baseline water depletion in May, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in May, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_05_raw",
       "type": "float64",
-      "description": "Interannual variability in May, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in May, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_05_score",
       "type": "float64",
-      "description": "Interannual variability in May, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in May, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_05_cat",
       "type": "int32",
-      "description": "Interannual variability in May, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in May, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_05_label",
       "type": "string",
-      "description": "Interannual variability in May, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in May, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_06_raw",
       "type": "float64",
-      "description": "Baseline water stress in June, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in June, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_06_score",
       "type": "float64",
-      "description": "Baseline water stress in June, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in June, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_06_cat",
       "type": "int32",
-      "description": "Baseline water stress in June, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in June, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_06_label",
       "type": "string",
-      "description": "Baseline water stress in June, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in June, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_06_raw",
       "type": "float64",
-      "description": "Baseline water depletion in June, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in June, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_06_score",
       "type": "float64",
-      "description": "Baseline water depletion in June, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in June, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_06_cat",
       "type": "int32",
-      "description": "Baseline water depletion in June, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in June, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_06_label",
       "type": "string",
-      "description": "Baseline water depletion in June, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in June, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_06_raw",
       "type": "float64",
-      "description": "Interannual variability in June, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in June, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_06_score",
       "type": "float64",
-      "description": "Interannual variability in June, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in June, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_06_cat",
       "type": "int32",
-      "description": "Interannual variability in June, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in June, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_06_label",
       "type": "string",
-      "description": "Interannual variability in June, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in June, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_07_raw",
       "type": "float64",
-      "description": "Baseline water stress in July, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in July, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_07_score",
       "type": "float64",
-      "description": "Baseline water stress in July, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in July, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_07_cat",
       "type": "int32",
-      "description": "Baseline water stress in July, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in July, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_07_label",
       "type": "string",
-      "description": "Baseline water stress in July, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in July, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_07_raw",
       "type": "float64",
-      "description": "Baseline water depletion in July, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in July, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_07_score",
       "type": "float64",
-      "description": "Baseline water depletion in July, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in July, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_07_cat",
       "type": "int32",
-      "description": "Baseline water depletion in July, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in July, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_07_label",
       "type": "string",
-      "description": "Baseline water depletion in July, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in July, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_07_raw",
       "type": "float64",
-      "description": "Interannual variability in July, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in July, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_07_score",
       "type": "float64",
-      "description": "Interannual variability in July, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in July, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_07_cat",
       "type": "int32",
-      "description": "Interannual variability in July, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in July, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_07_label",
       "type": "string",
-      "description": "Interannual variability in July, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in July, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_08_raw",
       "type": "float64",
-      "description": "Baseline water stress in August, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in August, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_08_score",
       "type": "float64",
-      "description": "Baseline water stress in August, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in August, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_08_cat",
       "type": "int32",
-      "description": "Baseline water stress in August, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in August, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_08_label",
       "type": "string",
-      "description": "Baseline water stress in August, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in August, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_08_raw",
       "type": "float64",
-      "description": "Baseline water depletion in August, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in August, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_08_score",
       "type": "float64",
-      "description": "Baseline water depletion in August, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in August, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_08_cat",
       "type": "int32",
-      "description": "Baseline water depletion in August, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in August, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_08_label",
       "type": "string",
-      "description": "Baseline water depletion in August, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in August, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_08_raw",
       "type": "float64",
-      "description": "Interannual variability in August, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in August, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_08_score",
       "type": "float64",
-      "description": "Interannual variability in August, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in August, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_08_cat",
       "type": "int32",
-      "description": "Interannual variability in August, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in August, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_08_label",
       "type": "string",
-      "description": "Interannual variability in August, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in August, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_09_raw",
       "type": "float64",
-      "description": "Baseline water stress in September, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in September, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_09_score",
       "type": "float64",
-      "description": "Baseline water stress in September, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in September, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_09_cat",
       "type": "int32",
-      "description": "Baseline water stress in September, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in September, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_09_label",
       "type": "string",
-      "description": "Baseline water stress in September, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in September, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_09_raw",
       "type": "float64",
-      "description": "Baseline water depletion in September, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in September, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_09_score",
       "type": "float64",
-      "description": "Baseline water depletion in September, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in September, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_09_cat",
       "type": "int32",
-      "description": "Baseline water depletion in September, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in September, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_09_label",
       "type": "string",
-      "description": "Baseline water depletion in September, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in September, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_09_raw",
       "type": "float64",
-      "description": "Interannual variability in September, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in September, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_09_score",
       "type": "float64",
-      "description": "Interannual variability in September, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in September, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_09_cat",
       "type": "int32",
-      "description": "Interannual variability in September, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in September, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_09_label",
       "type": "string",
-      "description": "Interannual variability in September, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in September, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_10_raw",
       "type": "float64",
-      "description": "Baseline water stress in October, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in October, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_10_score",
       "type": "float64",
-      "description": "Baseline water stress in October, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in October, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_10_cat",
       "type": "int32",
-      "description": "Baseline water stress in October, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in October, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_10_label",
       "type": "string",
-      "description": "Baseline water stress in October, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in October, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_10_raw",
       "type": "float64",
-      "description": "Baseline water depletion in October, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in October, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_10_score",
       "type": "float64",
-      "description": "Baseline water depletion in October, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in October, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_10_cat",
       "type": "int32",
-      "description": "Baseline water depletion in October, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in October, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_10_label",
       "type": "string",
-      "description": "Baseline water depletion in October, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in October, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_10_raw",
       "type": "float64",
-      "description": "Interannual variability in October, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in October, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_10_score",
       "type": "float64",
-      "description": "Interannual variability in October, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in October, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_10_cat",
       "type": "int32",
-      "description": "Interannual variability in October, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in October, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_10_label",
       "type": "string",
-      "description": "Interannual variability in October, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in October, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_11_raw",
       "type": "float64",
-      "description": "Baseline water stress in November, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in November, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_11_score",
       "type": "float64",
-      "description": "Baseline water stress in November, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in November, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_11_cat",
       "type": "int32",
-      "description": "Baseline water stress in November, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in November, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_11_label",
       "type": "string",
-      "description": "Baseline water stress in November, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in November, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_11_raw",
       "type": "float64",
-      "description": "Baseline water depletion in November, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in November, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_11_score",
       "type": "float64",
-      "description": "Baseline water depletion in November, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in November, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_11_cat",
       "type": "int32",
-      "description": "Baseline water depletion in November, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in November, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_11_label",
       "type": "string",
-      "description": "Baseline water depletion in November, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in November, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_11_raw",
       "type": "float64",
-      "description": "Interannual variability in November, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in November, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_11_score",
       "type": "float64",
-      "description": "Interannual variability in November, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in November, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_11_cat",
       "type": "int32",
-      "description": "Interannual variability in November, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in November, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_11_label",
       "type": "string",
-      "description": "Interannual variability in November, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in November, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bws_12_raw",
       "type": "float64",
-      "description": "Baseline water stress in December, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress in December, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_12_score",
       "type": "float64",
-      "description": "Baseline water stress in December, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water stress in December, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_12_cat",
       "type": "int32",
-      "description": "Baseline water stress in December, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water stress in December, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<10%)'; 1 = 'Low - Medium (10-20%)'; 2 = 'Medium - High (20-40%)'; 3 = 'High (40-80%)'; 4 = 'Extremely High (>80%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bws_12_label",
       "type": "string",
-      "description": "Baseline water stress in December, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water stress in December, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "bwd_12_raw",
       "type": "float64",
-      "description": "Baseline water depletion in December, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion in December, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_12_score",
       "type": "float64",
-      "description": "Baseline water depletion in December, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Baseline water depletion in December, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). The score of category -1 ('Arid and Low Water Use') is a placeholder, not a score; null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_12_cat",
       "type": "int32",
-      "description": "Baseline water depletion in December, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Baseline water depletion in December, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -1 = 'Arid and Low Water Use'; 0 = 'Low (<5%)'; 1 = 'Low - Medium (5-25%)'; 2 = 'Medium - High (25-50%)'; 3 = 'High (50-75%)'; 4 = 'Extremely High (>75%)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bwd_12_label",
       "type": "string",
-      "description": "Baseline water depletion in December, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Baseline water depletion in December, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "iav_12_raw",
       "type": "float64",
-      "description": "Interannual variability in December, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data."
+      "description": "Interannual variability in December, baseline 1979-2019. Raw value. Unit: coefficient of variation (standard deviation divided by mean) of available water between years, unitless. -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_12_score",
       "type": "float64",
-      "description": "Interannual variability in December, baseline 1979-2019. Score from 0 to 5, linear within each category: 0-1 is category 0, 4-5 is category 4. -9999 is no data."
+      "description": "Interannual variability in December, baseline 1979-2019. Score from 0 to 5, linear within each category (0-1 is category 0, 4-5 is category 4). -9999 is no data; null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_12_cat",
       "type": "int32",
-      "description": "Interannual variability in December, baseline 1979-2019. Category from -1 to 4 (0 low, 1 low-medium, 2 medium-high, 3 high, 4 extremely high), -9999 no data. Cast from WRI's DOUBLE to INTEGER; values unchanged."
+      "description": "Interannual variability in December, baseline 1979-2019. Category, cast from WRI's DOUBLE to INTEGER with values unchanged. Values in the data: -9999 = 'No Data'; 0 = 'Low (<0.25)'; 1 = 'Low - Medium (0.25-0.50)'; 2 = 'Medium - High (0.50-0.75)'; 3 = 'High (0.75-1.00)'; 4 = 'Extremely High (>1.00)'. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "iav_12_label",
       "type": "string",
-      "description": "Interannual variability in December, baseline 1979-2019. Category label as WRI writes it, including the thresholds, for example 'High (40-80%)'."
+      "description": "Interannual variability in December, baseline 1979-2019. Category label as WRI writes it, with its thresholds; see the matching category column for the values in the data."
     },
     {
       "name": "geometry",
