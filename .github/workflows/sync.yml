@@ -146,6 +146,19 @@ jobs:
           python3 tests/run_all.py
           python3 tests/test_queries.py
 
+      # Saved before any upload, so a run that fails part-way still leaves the
+      # metadata it was publishing. A retry resumes: tools/sync.py accepts a
+      # bucket that already serves the rebuilt file if the archive is there.
+      - name: Save the metadata for the commit job and for recovery
+        if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'metadata'
+        uses: actions/upload-artifact@v4
+        with:
+          name: synced-metadata
+          path: |
+            catalog/
+            tools/upstream.json
+            tools/build_report.json
+
       # The checked-in config publishes through data.source.coop with the
       # maintainer's Source Cooperative login. CI writes the same objects
       # through the bucket behind it, with the org-wide role.
@@ -177,15 +190,6 @@ jobs:
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'metadata'
         run: python3 tools/publish.py --confirm
 
-      - name: Save the published metadata for the commit job
-        if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'metadata'
-        uses: actions/upload-artifact@v4
-        with:
-          name: synced-metadata
-          path: |
-            catalog/
-            tools/upstream.json
-            tools/build_report.json
 
   commit:
     needs: rebuild
@@ -224,7 +228,8 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title="Sync failed"
-          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $title" --json number --jq '.[0].number')
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
+                --jq "[.[] | select(.title == \"$title\")][0].number // empty")
           body="The sync run failed: $RUN. A probe that exits 2 means WRI links a new Aqueduct download from its data page, which needs a reviewed catalog version. See tools/sync.py."
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

@@ -12,6 +12,8 @@ probe (every run, 4 requests, about 5 MB)
 
     unchanged   -> exit 0, changed=false.
     zip changed -> changed=probe; the rebuild step runs.
+    accepted    -> a new link passed with --accept-new-links is recorded in
+                   upstream.json (changed=metadata), not ingested.
     new link    -> a different Aqueduct zip is offered on the data page, which
                    means a new release. It is never ingested automatically:
                    the run fails so the report job opens an issue, and a person
@@ -28,9 +30,17 @@ rebuild (only when the zip changed, or with --force)
        publish no data (changed=metadata).
     3. For each changed collection, download the current published GeoParquet,
        check it against the file:checksum in collection.json, and stage it as
-       versions/<previous sync date>.parquet (never overwritten).
-    4. tools/make_catalog.py with the new files, then tools/thumbnail.py if a
-       chiitiler server is up (else the previous thumbnail stays).
+       versions/<previous data sync time>.parquet, e.g.
+       versions/2026-12-24T215700Z.parquet (never replaced with other bytes).
+       If the bucket already serves the rebuilt file, an earlier run failed
+       after its data upload: the archive it uploaded is verified instead.
+    4. tools/make_catalog.py with the new files (sizes and checksums read
+       only for the changed collections), then tools/thumbnail.py if a
+       chiitiler server is up (all thumbnails replaced or none).
+
+    On a failure the build report and upstream.json are restored, so a retry
+    sees the same change. `synced` in upstream.json is the metadata revision
+    (every publish); `data_synced` is the last data change.
     5. Stage the files to publish, hard-linked: archives under
        <work>/stage-archive, the changed collections' new GeoParquet and
        PMTiles under <work>/stage-data. The workflow uploads the archives
@@ -54,6 +64,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -126,19 +137,48 @@ def sha256_multihash(path: Path) -> str:
     return "1220" + h.hexdigest()
 
 
-def archive_current(cid: str, label: str, stage: Path) -> Path:
-    """Download the published GeoParquet, verify it, stage it as a version."""
+def version_label(stamp: str) -> str:
+    """Archive label from a sync timestamp: 2026-12-24T21:57:00Z -> 2026-12-24T215700Z.
+
+    Includes the time of day, so two data syncs on one date never share a key.
+    """
+    return stamp.replace(":", "")
+
+
+def download(url: str, dest: Path) -> str | None:
+    """Download url to dest and return its multihash, or None on 404."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with http(url) as r, dest.open("wb") as f:
+            shutil.copyfileobj(r, f, 1 << 20)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    return sha256_multihash(dest)
+
+
+def archive_current(cid: str, label: str, stage: Path, rebuilt: Path) -> Path:
+    """Download the published GeoParquet, verify it, stage it as a version.
+
+    If the bucket already serves the rebuilt file (an earlier run uploaded the
+    data and failed before the metadata), the archive that run uploaded is
+    fetched and verified instead, so the sync resumes.
+    """
     coll = json.loads((ROOT / "catalog" / cid / "collection.json").read_text())
     want = coll["assets"]["data"]["file:checksum"]
     dest = stage / cid / "versions" / f"{label}.parquet"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with http(f"{PUBLIC}/{cid}/{cid}.parquet") as r, dest.open("wb") as f:
-        shutil.copyfileobj(r, f, 1 << 20)
-    got = sha256_multihash(dest)
-    if got != want:
-        raise SystemExit(f"{cid}: the published GeoParquet does not match collection.json "
-                         f"({got} != {want}). Something else wrote to the bucket; stop.")
-    return dest
+    got = download(f"{PUBLIC}/{cid}/{cid}.parquet", dest)
+    if got == want:
+        return dest
+    if got == sha256_multihash(rebuilt):
+        print(f"{cid}: the bucket already serves the rebuilt file; checking the archive "
+              "an earlier run uploaded")
+        got = download(f"{PUBLIC}/{cid}/versions/{label}.parquet", dest)
+        if got == want:
+            return dest
+    raise SystemExit(f"{cid}: the published GeoParquet does not match collection.json "
+                     f"({got} != {want}). Something else wrote to the bucket; stop.")
 
 
 def main() -> int:
@@ -156,6 +196,7 @@ def main() -> int:
     zip_changed, added = compare(old, new)
     accepted = {u for u in args.accept_new_links.split(",") if u}
     unreviewed = [u for u in added if u not in accepted]
+    to_record = [u for u in added if u in accepted]
     print(json.dumps({"previous": old["zip"], "now": new["zip"], "zip_changed": zip_changed,
                       "new_zip_links": added}, indent=1))
     if unreviewed:
@@ -166,61 +207,96 @@ def main() -> int:
         output(changed="false")
         return 2
     if args.probe_only:
-        output(changed="probe" if (zip_changed or args.force) else "false")
+        # Accepted links also need the next job, which records them.
+        output(changed="probe" if (zip_changed or args.force or to_record) else "false")
         return 0
-    if not (zip_changed or args.force) and not accepted:
+    if not (zip_changed or args.force or to_record):
         print("upstream unchanged; nothing to do")
         output(changed="false")
         return 0
     if args.dry_run:
-        print("dry run: would rebuild all three collections from the zip")
+        print("dry run: would " + ("rebuild all three collections from the zip"
+                                   if zip_changed or args.force else
+                                   f"record the accepted links {to_record}"))
         output(changed="false")
         return 0
 
-    work = args.work.resolve()
-    old_report = json.loads(REPORT.read_text())
-    # A changed zip is downloaded fresh.
-    src = work / "src" / Path(aq.ZIP_URL).name
-    if zip_changed and src.exists():
-        src.unlink()
-    subprocess.run([sys.executable, str(ROOT / "tools" / "build_data.py"), "--work", str(work)],
-                   check=True)
-    report = json.loads(REPORT.read_text())
-    changed = [s["id"] for s in aq.COLLECTIONS
-               if report[s["id"]]["row_hash"] != old_report[s["id"]]["row_hash"]]
-    new["synced"] = now() if changed else old["synced"]
-    new["checked"] = now()
-    if not changed:
-        print("upstream changed but every collection hashes the same; recording the check "
-              "and refreshing the metadata (document checksums)")
-        # Keep the provenance of the published files: the old report stays.
-        REPORT.write_text(json.dumps(old_report, indent=1) + "\n")
+    stamp = now()
+    data_synced = old.get("data_synced", old["synced"])
+    # `synced` is the metadata revision (the collections' `updated`): it
+    # advances on every publish, so tools/check_sync.py can tell a newer
+    # bucket from an older one. `data_synced` advances only with the data.
+    new.update(checked=stamp, synced=stamp, data_synced=data_synced)
+    new["zip"]["sha256"] = old["zip"].get("sha256")
+    if not (zip_changed or args.force):
+        print(f"recording the accepted links {to_record}; the zip is unchanged")
         UPSTREAM.write_text(json.dumps(new, indent=1) + "\n")
         subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py")], check=True)
         output(changed="metadata")
         return 0
 
+    work = args.work.resolve()
+    saved = {path: path.read_text() for path in (REPORT, UPSTREAM)}
+    try:
+        return rebuild(work, old, new, stamp, data_synced)
+    except BaseException:
+        # Leave the state files as they were, so a retry sees the same change.
+        for path, text in saved.items():
+            path.write_text(text)
+        print("sync failed: tools/build_report.json and tools/upstream.json restored; "
+              "check catalog/ with git status before retrying", file=sys.stderr)
+        raise
+
+
+def rebuild(work: Path, old: dict, new: dict, stamp: str, data_synced: str) -> int:
+    old_report = json.loads(REPORT.read_text())
+    # Always the current download, never a cached one: the probe described it.
+    subprocess.run([sys.executable, str(ROOT / "tools" / "build_data.py"), "--work", str(work),
+                    "--fresh"], check=True)
+    report = json.loads(REPORT.read_text())
+    new["zip"]["sha256"] = report["_source"]["zip_sha256"]
+    changed = [s["id"] for s in aq.COLLECTIONS
+               if report[s["id"]]["row_hash"] != old_report[s["id"]]["row_hash"]]
+    # Unchanged collections keep the report entry of the files the bucket
+    # serves, with the zip they came from.
+    for s in aq.COLLECTIONS:
+        cid = s["id"]
+        if cid not in changed:
+            report[cid] = old_report[cid]
+            report[cid].setdefault("source", old_report["_source"])
+        else:
+            report[cid]["source"] = report["_source"]
+    REPORT.write_text(json.dumps(report, indent=1, default=str) + "\n")
+    if not changed:
+        print("upstream changed but every collection hashes the same; recording the check "
+              "and refreshing the metadata (source and document checksums)")
+        UPSTREAM.write_text(json.dumps(new, indent=1) + "\n")
+        subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py")], check=True)
+        output(changed="metadata")
+        return 0
+
+    new["data_synced"] = stamp
     stage = work / "stage-archive"
     data_stage = work / "stage-data"
     for d in (stage, data_stage):
         if d.exists():
             shutil.rmtree(d)
-    label = old["synced"][:10]
-    for cid in changed:
-        archive_current(cid, label, stage)
-    UPSTREAM.write_text(json.dumps(new, indent=1) + "\n")
+    label = version_label(data_synced)
     archive_args = []
     for cid in changed:
-        archive_args += ["--archive", f"{cid}:{label}:{stage / cid / 'versions' / (label + '.parquet')}"]
-    subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py"),
-                    "--data-dir", str(work / "publish"), *archive_args], check=True)
+        path = archive_current(cid, label, stage, work / "publish" / cid / f"{cid}.parquet")
+        archive_args += ["--archive", f"{cid}:{label}:{path}"]
+    UPSTREAM.write_text(json.dumps(new, indent=1) + "\n")
+    catalog = [sys.executable, str(ROOT / "tools" / "make_catalog.py"),
+               "--data-dir", str(work / "publish"), "--refresh", ",".join(changed)]
+    subprocess.run(catalog + archive_args, check=True)
     thumb = subprocess.run([sys.executable, str(ROOT / "tools" / "thumbnail.py"),
                             "--data-dir", str(work / "publish"), "--only", ",".join(changed)])
-    if thumb.returncode == 0:
-        subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py"),
-                        "--data-dir", str(work / "publish")], check=True)
-    else:
+    if thumb.returncode != 0:
         print("thumbnail render failed or no server; the previous thumbnails stay")
+    # Regenerate either way: thumbnail.py replaces all images or none, and
+    # the archives recorded above are kept from collection.json.
+    subprocess.run(catalog, check=True)
     for cid in changed:
         for name in (f"{cid}.parquet", f"{cid}.pmtiles"):
             dest = data_stage / cid / name

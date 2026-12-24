@@ -94,7 +94,8 @@ def clip(port: int, style: dict, bbox: tuple, size: int) -> bytes:
         return r.read()
 
 
-def render(cid: str, data_dir: Path, port: int, size: int) -> bool:
+def render(cid: str, data_dir: Path, port: int, size: int) -> Path | None:
+    """Render to a temporary file beside the thumbnail; None if Gate 1 fails."""
     cdir = ROOT / "catalog" / cid
     coll = json.loads((cdir / "collection.json").read_text())
     default = next(x for x in coll["assets"].values()
@@ -123,13 +124,11 @@ def render(cid: str, data_dir: Path, port: int, size: int) -> bool:
     p, b = clip(port, probe, bbox, 256), clip(port, blank, bbox, 256)
     if hashlib.sha256(p).digest() == hashlib.sha256(b).digest() or len(p) < len(b) * 1.15:
         print(f"{cid}: gate1=FAIL probe={len(p)} blank={len(b)}; the previous thumbnail stays")
-        return False
-    out = cdir / "thumbnail.png"
+        return None
     with tempfile.NamedTemporaryFile(dir=cdir, delete=False, suffix=".tmp") as tmp:
         tmp.write(image)
-    os.replace(tmp.name, out)
-    print(f"{cid}: gate1=PASS probe={len(p)} blank={len(b)} bytes={len(image)} out={out}")
-    return True
+    print(f"{cid}: gate1=PASS probe={len(p)} blank={len(b)} bytes={len(image)}")
+    return Path(tmp.name)
 
 
 def main() -> int:
@@ -145,8 +144,19 @@ def main() -> int:
     except OSError as exc:
         print(f"no chiitiler on port {a.port} ({exc})")
         return 1
-    ok = [render(cid, a.data_dir, a.port, a.size) for cid in ids]
-    return 0 if all(ok) else 1
+    # Render every requested collection first and replace the thumbnails only
+    # when all of them passed, so a failed batch changes no image.
+    staged = {cid: render(cid, a.data_dir, a.port, a.size) for cid in ids}
+    if not all(staged.values()):
+        for path in staged.values():
+            if path:
+                path.unlink()
+        print("a render failed; no thumbnail was replaced")
+        return 1
+    for cid, path in staged.items():
+        os.replace(path, ROOT / "catalog" / cid / "thumbnail.png")
+        print(f"{cid}: thumbnail replaced")
+    return 0
 
 
 if __name__ == "__main__":

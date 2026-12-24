@@ -3,7 +3,8 @@
   "url": "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip",
   "etag": "612e5aeca7f46f8a60888a39b5ed5ca6-16",
   "last_modified": "2023-08-07T16:11:26Z",
-  "content_length": 261527511
+  "content_length": 261527511,
+  "sha256": "bd3ed2bce88d6ff1b89191632ad134a2436e1e1d49599382f23a04d513624fc3"
  },
  "data_page_zip_links": [
   "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip"
@@ -21,5 +22,6 @@
   }
  },
  "synced": "2026-12-24T21:57:00Z",
- "checked": "2026-12-24T22:02:06Z"
+ "checked": "2026-12-24T22:02:06Z",
+ "data_synced": "2026-12-24T21:57:00Z"
 }
