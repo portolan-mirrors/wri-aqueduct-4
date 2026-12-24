@@ -32,7 +32,7 @@ Take one row per `pfaf_id` (for example `any_value(bws_cat)`) before you join ba
 - **Category -1 is not low risk.** It is "Arid and Low Water Use" for water stress and depletion (raw value 1, score 5), "No Risk" for coastal flood risk and "No to Low Wastewater Collected" for untreated wastewater ([technical note](https://doi.org/10.46830/writn.23.00061), "Conversion to risk categories").
 - **Raw ratios are fractions**, not percentages: `bws_raw` 0.4 is 40%. The labels give the thresholds in percent.
 - **Labels differ in spelling between files.** Baseline files write "Low - Medium (10-20%)", future-annual writes "Low-medium (10-20%)". Compare the integer categories, not the labels.
-- **Null is not -9999.** Some sub-basins have null in every indicator column of baseline-monthly and future-annual, the same sub-basins in both. In baseline-monthly the polygon has no row in WRI's table at all; in future-annual WRI's table has the row with empty values. The largest group is in Greenland; this counts them by country (through baseline-annual's `gid_0`):
+- **Null is not -9999.** Some sub-basins have null in every indicator column of baseline-monthly and future-annual. In baseline-monthly the polygon has no row in WRI's table at all; in future-annual WRI's table has the row with empty values. The largest group is in Greenland; this counts them by country (through baseline-annual's `gid_0`):
 
 ```sql
 SELECT b.gid_0, count(DISTINCT f.pfaf_id) AS null_sub_basins
@@ -42,7 +42,20 @@ WHERE f.bau50_ws_x_r IS NULL
 GROUP BY ALL ORDER BY null_sub_basins DESC LIMIT 5;
 ```
 
-- **`pfaf_id` -9999** in baseline-annual marks pieces outside every sub-basin (mostly Antarctica); `gid_1` is the string '-9999' and `aqid` -9999 where a piece is outside any province or aquifer. In `string_id` the same gaps read `None`.
+They are the same sub-basins in both collections (this returns 0):
+
+```sql
+SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-monthly/baseline-monthly.parquet') m
+FULL JOIN read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/future-annual/future-annual.parquet') f USING (pfaf_id)
+WHERE (m.bws_07_cat IS NULL) <> (f.bau50_ws_x_c IS NULL);
+```
+
+- **`pfaf_id` -9999** in baseline-annual marks pieces outside every sub-basin, mostly Antarctica by area (the query below gives the share south of 60°S); `gid_1` is the string '-9999' and `aqid` -9999 where a piece is outside any province or aquifer. In `string_id` the same gaps read `None`.
+
+```sql
+SELECT round(100 * sum(area_km2) FILTER (WHERE bbox.ymax < -60) / sum(area_km2), 1) AS pct_area_south_of_60s
+FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-annual/baseline-annual.parquet') WHERE pfaf_id = -9999;
+```
 
 ## CRS
 
