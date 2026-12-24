@@ -1,0 +1,150 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/wri-aqueduct-4/catalog (local tree at commit 7bececb, data files linked in at their relative paths)",
+ "repo": "/home/ubuntu/wri-aqueduct-4",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid: 0 errors, 0 warnings, 3 info (PTL-PRO-002, no upstream STAC exists)."
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid clean; every table:columns entry described, with measured category values and 9999 counts; join on pfaf_id documented."
+  },
+  "honesty": {
+   "grade": "B",
+   "summary": "Claims checked agree with data and sources; counts are generated or have queries; one measured quirk has no adjacent check (F1)."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Every level has README and AGENTS with description, creator, rows, vintage, schema, quickstart, limitations, joins, CRS, quirks, recipes, provenance."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "17 queries against published URLs all succeed; cross-collection joins, bbox-covering point lookup, UNPIVOT, FULL JOIN check."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "Three good thumbnails, 12 described data-driven styles, legends match the data, distinct default palettes, tiles start at z0."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "Three single-dataset collections with short ids and descriptive titles."
+  },
+  "maintenance": {
+   "grade": "A",
+   "summary": "updated current, specific via links, email contact, nav links at every level, docs generated, no broken links."
+  },
+  "concision": {
+   "grade": "A",
+   "summary": "No filler; README similarity at most 0.79; AGENTS do not repeat extents or licenses."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "Repo builds the catalog; vcs and issues links match the remote (/repo/vcs_link_matches_remote)."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "ci.yml runs rashid on pull_request (/repo/ci_validates_on_pull_request); docs-check.yml runs tests/test_queries.py on the bucket weekly (/repo/ci_checks_docs_on_schedule)."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "_assets/icon.png 64x64 loads and reads at small size (viewed)."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission (/registry/submission)."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "No suggested or inappropriate uses section (F2); WRI states no validation exists, which the docs say."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "Root README and 'What the data describes' explain the world the data represents."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Thumbnails pass visual review, styles show stress, overall risk, flood, drought, groundwater, months and scenarios; advanced queries run."
+   }
+  }
+ },
+ "computation": [
+  "1. ceiling: none (rashid 0 errors, 0 warnings)",
+  "2. areas: MC A, honesty B, docs A, access A, visuals A, org A, maintenance A, concision A",
+  "3. lowest B; 7 of the other 7 areas are A, raise to A",
+  "4. honesty cap: 0 invented claims, none -> A",
+  "5. ceiling none -> A",
+  "6. A requirements all met -> A",
+  "7. A+ requirement candid not met -> A"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "unsupported",
+   "where": {
+    "node": "baseline-monthly",
+    "file": "docs/baseline-monthly/AGENTS.md",
+    "line": 50
+   },
+   "quote": "`iav` has no category -1; it uses -9999 for no data.",
+   "fact": "/nodes/2/legend_checks",
+   "evidence": "True in the data (measured: 0 rows with any iav_MM_cat = -1) and visible in table:columns category lists, but the guide gives no query beside it although its root promises one for measured claims.",
+   "fix": "Add a one-line count query that returns 0."
+  },
+  {
+   "id": "F2",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "missing",
+   "where": {
+    "node": ".",
+    "file": "docs/root/README.md",
+    "line": null
+   },
+   "quote": null,
+   "fact": null,
+   "evidence": "Limitations and WRI cautions are stated, but no section names suggested and inappropriate uses (for example site-level decisions from national indicators such as rri).",
+   "fix": "Add a short 'Use it for / do not use it for' list grounded in the technical note's limitations."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "baseline-annual",
+   "baseline-monthly",
+   "future-annual"
+  ],
+  "claims_checked": 31,
+  "unverified": [
+   {
+    "quote": "WRI states that Aqueduct risk indicators cannot be measured directly and have not been validated (README.xlsx in the download, Cautions 1).",
+    "where": {
+     "node": "baseline-annual",
+     "file": "docs/baseline-annual/README.md",
+     "line": 69
+    },
+    "reason": "README.xlsx is inside the zip, not among the collected documents; not reopened in this pass."
+   }
+  ]
+ }
+}
