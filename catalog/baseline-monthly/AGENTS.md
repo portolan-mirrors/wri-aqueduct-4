@@ -47,7 +47,15 @@ WHERE bws_07_cat = 4 AND bws_01_cat = 0;
 - Some sub-basins have a polygon and null in every indicator column: WRI's monthly table has no row for them. They are the same sub-basins that are null in future-annual; the [catalog guide](../AGENTS.md) counts them.
 - WRI's table also has a row for `pfaf_id` 353020, which has no polygon in the FileGDB's monthly layer, so it is not in this file. baseline-annual does have polygons for 353020.
 - Arid and low water use is decided once per year: a sub-basin in category -1 is -1 in every month ([technical note](https://doi.org/10.46830/writn.23.00061), "Mask arid and low water use sub-basins").
-- `iav` has no category -1; it uses -9999 for no data.
+- `iav` has no category -1; it uses -9999 for no data. This returns 0:
+
+```sql
+SELECT count(*) FROM (
+  UNPIVOT (SELECT COLUMNS('^iav_\d\d_cat$')
+           FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-monthly/baseline-monthly.parquet'))
+  ON COLUMNS(*) INTO NAME col VALUE cat)
+WHERE cat = -1;
+```
 
 ## Provenance
 

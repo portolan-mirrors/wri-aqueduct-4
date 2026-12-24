@@ -42,12 +42,15 @@ WHERE f.bau50_ws_x_r IS NULL
 GROUP BY ALL ORDER BY null_sub_basins DESC LIMIT 5;
 ```
 
-They are the same sub-basins in both collections (this returns 0):
+They are the same sub-basins in both collections: the sub-basins with every indicator column null in one are exactly those in the other (`differing` returns 0):
 
 ```sql
-SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-monthly/baseline-monthly.parquet') m
-FULL JOIN read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/future-annual/future-annual.parquet') f USING (pfaf_id)
-WHERE (m.bws_07_cat IS NULL) <> (f.bau50_ws_x_c IS NULL);
+WITH m AS (SELECT pfaf_id FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-monthly/baseline-monthly.parquet')
+           WHERE COLUMNS('^(bws|bwd|iav)_\d\d_') IS NULL),
+     f AS (SELECT pfaf_id FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/future-annual/future-annual.parquet')
+           WHERE COLUMNS('_x_[rscl]$') IS NULL)
+SELECT (SELECT count(*) FROM (FROM m EXCEPT FROM f))
+     + (SELECT count(*) FROM (FROM f EXCEPT FROM m)) AS differing;
 ```
 
 - **`pfaf_id` -9999** in baseline-annual marks pieces outside every sub-basin, mostly Antarctica by area (the query below gives the share south of 60°S); `gid_1` is the string '-9999' and `aqid` -9999 where a piece is outside any province or aquifer. In `string_id` the same gaps read `None`.

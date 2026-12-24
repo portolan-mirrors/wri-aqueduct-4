@@ -139,13 +139,15 @@ def sha256_multihash(path: Path) -> str:
 
 
 def generated_files() -> list[Path]:
-    """The catalog files tools/make_catalog.py and tools/thumbnail.py write."""
+    """The exact catalog files tools/make_catalog.py and tools/thumbnail.py
+    write, named from tools/aqueduct.py. No globs: any other file in catalog/
+    (a hand-written guide, an experiment) is never touched by a rollback.
+    These files are generated, so restoring them loses no hand edit."""
     out = [CATALOG / "catalog.json", CATALOG / "README.md"]
     for s in aq.COLLECTIONS:
         d = CATALOG / s["id"]
         out += [d / "collection.json", d / "README.md", d / "thumbnail.png"]
-        out += sorted((d / "styles").glob("*.json"))
-        out += sorted(d.glob("*.tmp"))
+        out += [d / "styles" / f"{st['id']}.json" for st in s["styles"]]
     return [p for p in out if p.exists()]
 
 
