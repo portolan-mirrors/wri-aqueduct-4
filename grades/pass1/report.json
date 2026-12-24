@@ -1,6 +1,6 @@
 {
  "schema": "catalog-grader-report/1",
- "catalog": "/home/ubuntu/wri-aqueduct-4/catalog",
+ "catalog": "/home/ubuntu/wri-aqueduct-4/catalog (local tree at commit f04778b)",
  "repo": "/home/ubuntu/wri-aqueduct-4",
  "grade": "D",
  "complete": true,
@@ -107,8 +107,8 @@
     "line": 72
    },
    "quote": "Several indicators are national values (for example `rri`, `udw`, `usa`, `ucw`) spread over every polygon of a country",
-   "fact": "/nodes/1/table_row_count",
-   "evidence": "Measured on the published GeoParquet: udw_raw has more than one distinct value inside 201 of 228 countries and usa_raw inside 202 of 228; only rri and ucw are constant per country (0 of 228).",
+   "fact": null,
+   "evidence": "Measured with DuckDB on the GeoParquet (not in facts.json): udw_raw has more than one distinct value inside 201 of 228 countries and usa_raw inside 202 of 228; only rri and ucw are constant per country (0 of 228).",
    "fix": "Name only rri and ucw as national values and say udw and usa vary within countries."
   },
   {
@@ -123,7 +123,7 @@
    },
    "quote": "The PMTiles carry a subset of the columns (identifiers and labels)",
    "fact": "/nodes/1/assets",
-   "evidence": "The pmtiles asset description in collection.json lists category columns too (for example bws_cat); tools/build_report.json tile_columns includes *_cat columns in every collection. Same sentence in all three READMEs.",
+   "evidence": "The pmtiles asset description in collection.json lists category columns too (for example bws_cat); tools/build_report.json tile_columns includes category columns in every collection (*_cat in the baseline files, *_x_c in future-annual). Same sentence in all three READMEs.",
    "fix": "Generate the processing note from tile_columns so it names identifiers, categories and labels."
   },
   {
@@ -216,7 +216,7 @@
     "where": {
      "node": "baseline-annual",
      "file": "docs/baseline-annual/README.md",
-     "line": 70
+     "line": 69
     },
     "reason": "README.xlsx is inside the zip, not saved with the facts; the builder read it earlier but this pass did not reopen it."
    }

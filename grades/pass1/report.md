@@ -1,5 +1,7 @@
 # Grade pass 1: D
 
+Graded: the local tree at commit f04778b. Findings F1-F6 were fixed in f4d3a7f.
+
 Two contradicted statements in the generated READMEs (the national-value list and the PMTiles column note) trigger the honesty cap; every other area is A or B.
 
 | Area | Grade | Main reason |
@@ -27,4 +29,4 @@ A requirements: all met (registry waived). A+ not awarded: `candid` not met, `ex
 
 ## Not checked
 
-README.xlsx cautions (inside the zip). Legend and PMTiles header checks need the data files in the tree. Details: [report.json](report.json), [facts.json](facts.json).
+README.xlsx cautions (inside the zip). Legend and PMTiles header checks need the data files in the tree. Details: [report.json](report.json). The collector's facts.json and document snapshots are working files, not committed.
