@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 future-annual: Water stress 2030, optimistic",
   "metadata": {
-    "portolan:collection": "future-annual"
+    "portolan:collection": "future-annual",
+    "description": "Category of `opt30_ws_x_l`: projected water stress for 2030 (2015-2045) under SSP1-2.6."
   },
   "sources": {
     "future-annual": {

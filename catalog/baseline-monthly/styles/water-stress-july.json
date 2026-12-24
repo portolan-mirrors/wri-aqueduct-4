@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-monthly: Water stress in July",
   "metadata": {
-    "portolan:collection": "baseline-monthly"
+    "portolan:collection": "baseline-monthly",
+    "description": "Category of `bws_07_label`, baseline water stress in July. Compare with January to see the seasonal swing."
   },
   "sources": {
     "baseline-monthly": {

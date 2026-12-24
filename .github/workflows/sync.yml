@@ -137,14 +137,20 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           python3 tools/sync.py "${args[@]}"
 
+      # New data is checked locally before upload; a metadata-only change has
+      # no local build, so the documented queries read the published data.
       - name: Gate the regenerated catalog
         if: steps.sync.outputs.changed == 'true' || steps.sync.outputs.changed == 'metadata'
         env:
           CI_LIGHT: "1"
-          QUERY_DATA_DIR: ${{ runner.temp }}/work/publish
+          CHANGED: ${{ steps.sync.outputs.changed }}
         run: |
           python3 tests/run_all.py
-          python3 tests/test_queries.py
+          if [ "$CHANGED" = "true" ]; then
+            QUERY_DATA_DIR="$RUNNER_TEMP/work/publish" python3 tests/test_queries.py
+          else
+            python3 tests/test_queries.py
+          fi
 
       # Saved before any upload, so a run that fails part-way still leaves the
       # metadata it was publishing. A retry resumes: tools/sync.py accepts a

@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-annual: Drought risk",
   "metadata": {
-    "portolan:collection": "baseline-annual"
+    "portolan:collection": "baseline-annual",
+    "description": "Category of `drr_label`: drought hazard, exposure and vulnerability combined, on WRI's low to high scale (five classes of 0.2)."
   },
   "sources": {
     "baseline-annual": {

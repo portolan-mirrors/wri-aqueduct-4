@@ -50,9 +50,9 @@ LIMIT 5;
 
 ## Quirks
 
-- 563 sub-basins are null in every indicator column (no values in WRI's table). Most are in Greenland.
+- Some sub-basins are null in every indicator column (WRI's table has the row with no values). The [catalog guide](../AGENTS.md) counts them by country.
 - Labels are spelled differently from the baseline files ("Low-medium (10-20%)" against "Low - Medium (10-20%)"). Compare `_c` categories across files.
-- `ws` and `wd` raw values of 1 mark arid and low water use (category -1, score 5); 9999 occurs only in category 4 and is not documented by WRI.
+- `ws` and `wd` raw values of 1 mark arid and low water use (category -1, score 5); 9999 is not documented by WRI; the build stops if it appears outside category 4, and `table:columns` gives the count.
 - These are projections from one hydrological model (PCR-GLOBWB 2) forced by five CMIP6 models, bias-corrected to the baseline. Future livestock demand stays at 2014 levels and crop extents are static after 2050 (README.xlsx in the download, Cautions 3).
 
 ## Provenance

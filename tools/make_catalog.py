@@ -72,10 +72,10 @@ INDICATORS = {
     "bws": ("Baseline water stress", "Physical risk quantity", "Aqueduct 4.0",
             "ratio of total water demand (gross withdrawal) to available renewable surface and "
             "groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use "
-            "sub-basins (category -1); 9999 occurs only in category 4"),
+            "sub-basins (category -1)"),
     "bwd": ("Baseline water depletion", "Physical risk quantity", "Aqueduct 4.0",
             "ratio of total water consumption to available blue water, as a fraction. 1 marks "
-            "arid and low water use sub-basins (category -1); 9999 occurs only in category 4"),
+            "arid and low water use sub-basins (category -1)"),
     "iav": ("Interannual variability", "Physical risk quantity", "Aqueduct 4.0",
             "coefficient of variation (standard deviation divided by mean) of available water "
             "between years, unitless"),
@@ -85,8 +85,8 @@ INDICATORS = {
     "gtd": ("Groundwater table decline", "Physical risk quantity", "Aqueduct 3.0",
             "average decline of the groundwater table, 1990-2014, in cm/year (negative = "
             "rising). Where the trend is not significant, score and category are -9999 with "
-            "label 'Insignificant Trend' and the raw column holds the measured trend or -9999 "
-            "(9,831 of the 60,240 such rows)"),
+            "label 'Insignificant Trend' and the raw column holds either the "
+            "measured trend or -9999"),
     "rfr": ("Riverine flood risk", "Physical risk quantity", "Aqueduct 3.0",
             "share of the population expected to be affected by riverine flooding in an "
             "average year, as a fraction (0.01 = 1 in 100), accounting for flood protection"),
@@ -188,8 +188,9 @@ def type_desc(kind: str, prof: list) -> str:
     return sentinels(prof, "raw")
 
 
-def describe(col: str, labels: dict) -> str:
+def describe(col: str, labels: dict, n9999: dict | None = None) -> str:
     prof = labels.get(label_column(col) or "", [])
+    n9999 = n9999 or {}
     ident = {
         "string_id": "Unique key of the geometry: `<pfaf_id>-<gid_1>-<aqid>`. Where a part is "
                      "missing, `string_id` spells it `None` (the `gid_1` column holds the string "
@@ -217,7 +218,11 @@ def describe(col: str, labels: dict) -> str:
         return ("Derived. " if col == "bbox" else "Source column. ") + ident[col]
 
     def raw_desc(unit: str) -> str:
-        return f"Raw value. Unit: {unit}. {type_desc('raw', prof)}".strip()
+        extra = ""
+        if n9999.get(col):
+            extra = (f" 9999 in {n9999[col]:,} rows, all category 4 in this release; WRI does "
+                     "not document it, so exclude it before averaging.")
+        return f"Raw value. Unit: {unit}. {type_desc('raw', prof)}{extra}".strip()
 
     m = re.fullmatch(r"(bws|bwd|iav|sev|gtd|rfr|cfr|drr|ucw|cep|udw|usa|rri)_(raw|score|cat|label)", col)
     if m:
@@ -320,6 +325,7 @@ def write_text(path: Path, text: str) -> None:
 
 # --- styles ------------------------------------------------------------------
 def build_style(spec: dict, st: dict, profile: list) -> dict:
+    """A MapLibre style: one `match` branch per label the data has."""
     cid = spec["id"]
     pal = aq.PALETTES[st["palette"]]
     match = ["match", ["get", st["label_column"]]]
@@ -334,7 +340,7 @@ def build_style(spec: dict, st: dict, profile: list) -> dict:
     return {
         "version": 8,
         "name": f"Aqueduct 4.0 {cid}: {st['title']}",
-        "metadata": {"portolan:collection": cid},
+        "metadata": {"portolan:collection": cid, "description": st["description"]},
         "sources": {cid: {"type": "vector", "url": f"pmtiles://../{cid}.pmtiles",
                           "attribution": f"{ATTRIBUTION}, CC BY 4.0"}},
         "layers": [
@@ -394,8 +400,10 @@ def processing_notes(cid: str, rep: dict) -> str:
              "record), joined on "
              f"`{next(s['key'] for s in aq.COLLECTIONS if s['id'] == cid)}`.")
     if r["csv_exact_duplicates_dropped"]:
-        n.append(f"The CSV repeats {r['csv_exact_duplicates_dropped']} rows exactly (all for "
-                 "sub-basin 353020); one copy of each is kept.")
+        d = r["csv_exact_duplicates_dropped"]
+        keys = ", ".join(str(k) for k in r.get("csv_duplicate_keys", []))
+        n.append(f"The CSV repeats {d} row{'s' if d != 1 else ''} exactly"
+                 + (f" (key {keys})" if keys else "") + "; one copy of each is kept.")
     if r["polygons_without_csv_row"]:
         n.append(f"{r['polygons_without_csv_row']} sub-basin polygons have no row in the CSV. "
                  "They are kept, as in WRI's FileGDB layer, with null indicator columns.")
@@ -411,8 +419,10 @@ def processing_notes(cid: str, rep: dict) -> str:
              "stored as INTEGER (WRI's CSV has DOUBLE or BIGINT; every value is whole). All other values, including WRI's -9999, 9999, -1 "
              "and 1 sentinels, are unchanged.")
     n.append("Rows are in Hilbert order; the file has a `bbox` covering column (GeoParquet "
-             "1.1). The PMTiles carry a subset of the columns (identifiers and labels) "
-             "and were built with tippecanoe " + " ".join(aq.TIPPECANOE_ARGS) + ".")
+             f"1.1). The PMTiles carry {len(r['tile_columns'])} of the {len(r['columns'])} "
+             "columns (identifiers, the style categories and the category labels; the "
+             "list is in the `pmtiles` asset description) and were built with tippecanoe "
+             + " ".join(aq.TIPPECANOE_ARGS) + ".")
     return " ".join(n)
 
 
@@ -424,9 +434,9 @@ KNOWN_ISSUES = {
         "Groundwater table decline, the flood, drought, water quality and regulatory "
         "indicators were not recomputed for 4.0; they carry Aqueduct 3.0 values (data "
         "dictionary, 'Last Update').",
-        "Several indicators are national values (for example `rri`, `udw`, `usa`, `ucw`) "
-        "spread over every polygon of a country; the technical note gives each indicator's "
-        "source resolution.",
+        "`rri` and `ucw` are national values, the same over every polygon of a country "
+        "(AGENTS.md has the check); the technical note gives each indicator's source "
+        "resolution.",
         "The data dictionary lists `_cat` as integer; the CSV stores it as a decimal. This "
         "mirror casts it to INTEGER.",
     ],
@@ -453,7 +463,7 @@ KNOWN_ISSUES = {
 def collection_description(cid: str, rep: dict) -> str:
     t = TEXT[cid]
     r = rep[cid]
-    return (f"[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 "
+    return (f"[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0: "
             f"{t['what']}. Each of the {r['rows']:,} rows is {t['unit']}. GeoParquet with a "
             f"PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download]"
             f"({aq.DATA_PAGE}) with every value unchanged. Methods are in the "
@@ -497,7 +507,8 @@ def build_collection(spec: dict, rep: dict, up: dict, data_dir: Path | None,
             **file_info(spath),
         }
 
-    columns = [{"name": n, "type": col_type(ty), "description": describe(n, r["labels"])}
+    columns = [{"name": n, "type": col_type(ty),
+                "description": describe(n, r["labels"], r.get("sentinel_9999"))}
                for n, ty in r["columns"]]
     assets = {
         "data": {

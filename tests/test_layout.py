@@ -49,6 +49,7 @@ for spec in aq.COLLECTIONS:
     # The collection as the root catalog reaches it.
     path = next((c for c in children if c.parent.name == cid), None)
     if path is None or not path.exists():
+        fail(f"{cid}: no collection.json reachable from the root catalog")
         continue
     coll = json.loads(path.read_text())
     if coll.get("id") != cid:

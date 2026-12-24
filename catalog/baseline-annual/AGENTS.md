@@ -14,15 +14,16 @@ One polygon that is the union of a HydroBASINS level 6 sub-basin (`pfaf_id`), a 
 
 ## Resolution differs by indicator
 
-The sub-basin indicators (`bws bwd iav sev`) take one value per `pfaf_id`. Others come from coarser sources and repeat over large areas: `rri` has one value per country (this returns 0):
+The sub-basin indicators (`bws bwd iav sev`) take one value per `pfaf_id`. Others come from coarser sources and repeat over large areas: `rri` and `ucw` have one value per country (this returns 0):
 
 ```sql
 SELECT count(*) FROM (
   SELECT gid_0 FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-annual/baseline-annual.parquet')
-  WHERE gid_0 IS NOT NULL GROUP BY gid_0 HAVING count(DISTINCT rri_raw) > 1);
+  WHERE gid_0 IS NOT NULL GROUP BY gid_0
+  HAVING count(DISTINCT rri_raw) > 1 OR count(DISTINCT ucw_raw) > 1);
 ```
 
-The technical note gives each indicator's source resolution. Do not read a province-level difference in `rri` as real.
+The technical note gives each indicator's source resolution. Do not read a province-level difference in `rri` or `ucw` as real.
 
 ## Recipes
 
@@ -60,11 +61,11 @@ GROUP BY ALL ORDER BY 1, 2;
 
 ## Quirks
 
-- 12 polygons are empty in WRI's FileGDB. Their rows are kept with an empty geometry and a null `bbox`; `ST_IsEmpty(geometry)` finds them.
-- `bws_raw` and `bwd_raw` are 9999 in some category 4 rows; WRI does not document that value. Exclude them before you average: `WHERE bws_cat BETWEEN 0 AND 4 AND bws_raw < 9999`.
+- Some polygons are empty in WRI's FileGDB (the README's provenance gives the count). Their rows are kept with an empty geometry and a null `bbox`; `ST_IsEmpty(geometry)` finds them.
+- `bws_raw` and `bwd_raw` are 9999 in some category 4 rows; WRI does not document that value. The build stops if 9999 appears outside category 4, and `table:columns` gives the count. Exclude it before you average: `WHERE bws_raw NOT IN (-9999, 9999) AND bws_cat <> -1`.
 - `gtd` uses -9999 with the label "Insignificant Trend" for most rows. That is a finding (no significant decline), not missing data.
 - Groundwater, flood, drought, quality and regulatory indicators are Aqueduct 3.0 values carried into 4.0 (data dictionary, "Last Update").
 
 ## Provenance
 
-Built by `tools/build_data.py` in the [source repository](https://github.com/portolan-mirrors/wri-aqueduct-4): CSV `Aqueduct40_baseline_annual_y2023m07d05.csv` joined to the `baseline_annual` FileGDB layer on `aq30_id`, after dropping 4 exact duplicate CSV rows. Details in the README's provenance section.
+Built by `tools/build_data.py` in the [source repository](https://github.com/portolan-mirrors/wri-aqueduct-4): CSV `Aqueduct40_baseline_annual_y2023m07d05.csv` joined to the `baseline_annual` FileGDB layer on `aq30_id`, after dropping exact duplicate CSV rows. Counts are in the README's provenance section.

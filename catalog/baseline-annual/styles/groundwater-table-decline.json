@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-annual: Groundwater table decline",
   "metadata": {
-    "portolan:collection": "baseline-annual"
+    "portolan:collection": "baseline-annual",
+    "description": "Category of `gtd_label`: average decline of the groundwater table, 1990-2014, from rising (<0 cm/y) to over 8 cm/y. Dark grey is an insignificant trend."
   },
   "sources": {
     "baseline-annual": {

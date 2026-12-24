@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-monthly: Water stress in January",
   "metadata": {
-    "portolan:collection": "baseline-monthly"
+    "portolan:collection": "baseline-monthly",
+    "description": "Category of `bws_01_label`, baseline water stress in January."
   },
   "sources": {
     "baseline-monthly": {

@@ -9,7 +9,7 @@
   ],
   "id": "baseline-annual",
   "title": "Aqueduct 4.0 baseline annual water risk",
-  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0: the 13 baseline water risk indicators and the grouped and overall water risk scores for 10 industry weighting schemes, at annual time step, for the current baseline (1979-2019). Each of the 68,506 rows is the union of a HydroBASINS level 6 sub-basin, a GADM level-1 province and a WHYMAP groundwater aquifer, so one sub-basin is split wherever a province or aquifer boundary crosses it. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
   "license": "CC-BY-4.0",
   "keywords": [
     "Aqueduct",
@@ -81,8 +81,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 132818849,
-      "file:checksum": "1220b223eaba281f67adfe98bdb4addd8af8f1f24de05dfc1538eb63c415f6987563",
+      "file:size": 132818035,
+      "file:checksum": "1220327a61c2f7fcad38febf1e080df4c58efd09b01fec02271b1775bc4e8a807f27",
       "table:primary_geometry": "geometry",
       "table:row_count": 68506
     },
@@ -94,8 +94,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 164258801,
-      "file:checksum": "12204720a749fee038cb20e4b618e89939f9bef3f74603f935a009003b3096a5424c",
+      "file:size": 164258822,
+      "file:checksum": "122096df4f084f7c2e950582030119a9f0cced3adf97b5fc9c51c12e7060fd5d18f7",
       "pmtiles:layers": [
         "baseline-annual"
       ]
@@ -109,8 +109,8 @@
         "style",
         "default"
       ],
-      "file:size": 1335,
-      "file:checksum": "1220e80c83c3cf499e1afcdbea5f21c7113ac0db1c4f81a53f53c3363b2b1d1f22c2"
+      "file:size": 1561,
+      "file:checksum": "1220b4b1652375a3b209205de0fe5f2961210f57af86c797ec4788be3f9906d30292"
     },
     "style-overall-water-risk": {
       "href": "./styles/overall-water-risk.json",
@@ -120,8 +120,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1304,
-      "file:checksum": "12207c7836d6ad545c58cde2210603119936a50cc6537af868428f9842fa80601495"
+      "file:size": 1459,
+      "file:checksum": "12206a5137fb83505785072a07dbce87ed4bbd87d31ce6851ba53264fc2c29fc31e5"
     },
     "style-riverine-flood-risk": {
       "href": "./styles/riverine-flood-risk.json",
@@ -131,8 +131,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1367,
-      "file:checksum": "1220d3520b2880735a0433a608c0a6247e1fa3599859e5b647b67ac4ae3fb4dea135"
+      "file:size": 1552,
+      "file:checksum": "1220e98153c7918fd52fe43d9c3da67fc116da9c956c8a47fd57b22e63fe0bccb6fc"
     },
     "style-drought-risk": {
       "href": "./styles/drought-risk.json",
@@ -142,8 +142,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1270,
-      "file:checksum": "1220d5acbb0c1354fa8f7287cfdf68547566ed610ca33ce288fcfddc13cead1f5abf"
+      "file:size": 1420,
+      "file:checksum": "12205ff4caf4306778f4393940d4399e1f651a73b3a1a0a61636392fcc0b0807a3a0"
     },
     "style-groundwater-table-decline": {
       "href": "./styles/groundwater-table-decline.json",
@@ -153,8 +153,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1332,
-      "file:checksum": "122010b677ffe19227c224dc9cf37d8249e94a7f5b9df4383efc50242557b33f3dd6"
+      "file:size": 1507,
+      "file:checksum": "122057723b0a82ee201f6288aeac68c401a89d69d0b5dab52f211c2b586a8c3ec1e1"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -340,7 +340,7 @@
     {
       "name": "bws_raw",
       "type": "float64",
-      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water stress (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). -9999 is no data. 9999 in 1,334 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_score",
@@ -360,7 +360,7 @@
     {
       "name": "bwd_raw",
       "type": "float64",
-      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. -9999 is no data."
+      "description": "Baseline water depletion (Physical risk quantity, last updated in Aqueduct 4.0). Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). -9999 is no data. 9999 in 1,334 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_score",
@@ -420,7 +420,7 @@
     {
       "name": "gtd_raw",
       "type": "float64",
-      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). Where the trend is not significant, score and category are -9999 with label 'Insignificant Trend' and the raw column holds the measured trend or -9999 (9,831 of the 60,240 such rows). -9999 marks category -9999, 'Insignificant Trend', which is a result, not missing data."
+      "description": "Groundwater table decline (Physical risk quantity, last updated in Aqueduct 3.0). Raw value. Unit: average decline of the groundwater table, 1990-2014, in cm/year (negative = rising). Where the trend is not significant, score and category are -9999 with label 'Insignificant Trend' and the raw column holds either the measured trend or -9999. -9999 marks category -9999, 'Insignificant Trend', which is a result, not missing data."
     },
     {
       "name": "gtd_score",

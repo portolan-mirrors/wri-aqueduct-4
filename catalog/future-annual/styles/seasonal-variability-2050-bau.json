@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 future-annual: Seasonal variability 2050, business as usual",
   "metadata": {
-    "portolan:collection": "future-annual"
+    "portolan:collection": "future-annual",
+    "description": "Category of `bau50_sv_x_l`: projected within-year variability of available water for 2050 under SSP3-7.0."
   },
   "sources": {
     "future-annual": {

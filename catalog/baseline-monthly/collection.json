@@ -9,7 +9,7 @@
   ],
   "id": "baseline-monthly",
   "title": "Aqueduct 4.0 baseline monthly water risk",
-  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 baseline water stress, water depletion and interannual variability for each of the 12 months, for the current baseline (1979-2019). Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0: baseline water stress, water depletion and interannual variability for each of the 12 months, for the current baseline (1979-2019). Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
   "license": "CC-BY-4.0",
   "keywords": [
     "Aqueduct",
@@ -92,8 +92,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 93178360,
-      "file:checksum": "12208be5f1620fc782455059613bc05d9bb3dfc139a18ea3b27b14ec224fdbf29db9",
+      "file:size": 93178367,
+      "file:checksum": "122094d6e78c4f2c799bb46279963f997634b5724671d1c2ce096656845fc4112fbd",
       "pmtiles:layers": [
         "baseline-monthly"
       ]
@@ -107,8 +107,8 @@
         "style",
         "default"
       ],
-      "file:size": 1313,
-      "file:checksum": "1220b2c14c4a73f1a8c0e9f3af5d06a016c70b20a6d92875d9c81e6f51b419a3814f"
+      "file:size": 1442,
+      "file:checksum": "1220e7e3a81c7a890eec398276f5ac5ca7e4a54cd76fb40fe0343901e1c0a32a0a13"
     },
     "style-water-stress-january": {
       "href": "./styles/water-stress-january.json",
@@ -118,8 +118,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1322,
-      "file:checksum": "122079357d5d05858610f6302ff28d8468ea95549c1a7aa873ef30b7d88043fb91fb"
+      "file:size": 1406,
+      "file:checksum": "12200f0b2cef543a7e68c8995aff96191c8d0ce5834b356f53597184a88cb4ad6c58"
     },
     "style-water-depletion-august": {
       "href": "./styles/water-depletion-august.json",
@@ -129,8 +129,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1326,
-      "file:checksum": "12201f618c2c019ffa2f4ffb3c5a0f6025f981876682cb2dc0cf06a1c4d2b4283cdd"
+      "file:size": 1436,
+      "file:checksum": "1220be623ec43795ca2a488521c1afe9e3e181727e5e62085184e11f0a1457b83555"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -276,7 +276,7 @@
     {
       "name": "bws_01_raw",
       "type": "float64",
-      "description": "Baseline water stress in January, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in January, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 407 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_01_score",
@@ -296,7 +296,7 @@
     {
       "name": "bwd_01_raw",
       "type": "float64",
-      "description": "Baseline water depletion in January, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in January, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 407 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_01_score",
@@ -336,7 +336,7 @@
     {
       "name": "bws_02_raw",
       "type": "float64",
-      "description": "Baseline water stress in February, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in February, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 447 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_02_score",
@@ -356,7 +356,7 @@
     {
       "name": "bwd_02_raw",
       "type": "float64",
-      "description": "Baseline water depletion in February, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in February, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 447 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_02_score",
@@ -396,7 +396,7 @@
     {
       "name": "bws_03_raw",
       "type": "float64",
-      "description": "Baseline water stress in March, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in March, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 419 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_03_score",
@@ -416,7 +416,7 @@
     {
       "name": "bwd_03_raw",
       "type": "float64",
-      "description": "Baseline water depletion in March, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in March, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 419 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_03_score",
@@ -456,7 +456,7 @@
     {
       "name": "bws_04_raw",
       "type": "float64",
-      "description": "Baseline water stress in April, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in April, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 418 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_04_score",
@@ -476,7 +476,7 @@
     {
       "name": "bwd_04_raw",
       "type": "float64",
-      "description": "Baseline water depletion in April, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in April, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 418 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_04_score",
@@ -516,7 +516,7 @@
     {
       "name": "bws_05_raw",
       "type": "float64",
-      "description": "Baseline water stress in May, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in May, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 426 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_05_score",
@@ -536,7 +536,7 @@
     {
       "name": "bwd_05_raw",
       "type": "float64",
-      "description": "Baseline water depletion in May, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in May, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 426 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_05_score",
@@ -576,7 +576,7 @@
     {
       "name": "bws_06_raw",
       "type": "float64",
-      "description": "Baseline water stress in June, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in June, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 435 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_06_score",
@@ -596,7 +596,7 @@
     {
       "name": "bwd_06_raw",
       "type": "float64",
-      "description": "Baseline water depletion in June, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in June, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 435 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_06_score",
@@ -636,7 +636,7 @@
     {
       "name": "bws_07_raw",
       "type": "float64",
-      "description": "Baseline water stress in July, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in July, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 393 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_07_score",
@@ -656,7 +656,7 @@
     {
       "name": "bwd_07_raw",
       "type": "float64",
-      "description": "Baseline water depletion in July, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in July, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 393 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_07_score",
@@ -696,7 +696,7 @@
     {
       "name": "bws_08_raw",
       "type": "float64",
-      "description": "Baseline water stress in August, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in August, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 455 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_08_score",
@@ -716,7 +716,7 @@
     {
       "name": "bwd_08_raw",
       "type": "float64",
-      "description": "Baseline water depletion in August, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in August, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 455 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_08_score",
@@ -756,7 +756,7 @@
     {
       "name": "bws_09_raw",
       "type": "float64",
-      "description": "Baseline water stress in September, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in September, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 493 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_09_score",
@@ -776,7 +776,7 @@
     {
       "name": "bwd_09_raw",
       "type": "float64",
-      "description": "Baseline water depletion in September, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in September, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 493 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_09_score",
@@ -816,7 +816,7 @@
     {
       "name": "bws_10_raw",
       "type": "float64",
-      "description": "Baseline water stress in October, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in October, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 450 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_10_score",
@@ -836,7 +836,7 @@
     {
       "name": "bwd_10_raw",
       "type": "float64",
-      "description": "Baseline water depletion in October, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in October, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 450 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_10_score",
@@ -876,7 +876,7 @@
     {
       "name": "bws_11_raw",
       "type": "float64",
-      "description": "Baseline water stress in November, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in November, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 414 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_11_score",
@@ -896,7 +896,7 @@
     {
       "name": "bwd_11_raw",
       "type": "float64",
-      "description": "Baseline water depletion in November, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in November, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 414 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_11_score",
@@ -936,7 +936,7 @@
     {
       "name": "bws_12_raw",
       "type": "float64",
-      "description": "Baseline water stress in December, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water stress in December, baseline 1979-2019. Raw value. Unit: ratio of total water demand (gross withdrawal) to available renewable surface and groundwater supply, as a fraction (0.4 = 40%). 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 387 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bws_12_score",
@@ -956,7 +956,7 @@
     {
       "name": "bwd_12_raw",
       "type": "float64",
-      "description": "Baseline water depletion in December, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1); 9999 occurs only in category 4. Null where WRI's table has no value for the polygon."
+      "description": "Baseline water depletion in December, baseline 1979-2019. Raw value. Unit: ratio of total water consumption to available blue water, as a fraction. 1 marks arid and low water use sub-basins (category -1). Null where WRI's table has no value for the polygon. 9999 in 387 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bwd_12_score",

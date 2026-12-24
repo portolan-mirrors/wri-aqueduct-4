@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 future-annual: Water stress 2080, pessimistic",
   "metadata": {
-    "portolan:collection": "future-annual"
+    "portolan:collection": "future-annual",
+    "description": "Category of `pes80_ws_x_l`: projected water stress for 2080 (2065-2095) under SSP5-8.5."
   },
   "sources": {
     "future-annual": {

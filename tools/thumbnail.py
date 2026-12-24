@@ -146,11 +146,17 @@ def main() -> int:
         return 1
     # Render every requested collection first and replace the thumbnails only
     # when all of them passed, so a failed batch changes no image.
-    staged = {cid: render(cid, a.data_dir, a.port, a.size) for cid in ids}
+    staged: dict[str, Path | None] = {}
+    try:
+        for cid in ids:
+            staged[cid] = render(cid, a.data_dir, a.port, a.size)
+    finally:
+        # A failed or raising render leaves no temporary file in catalog/.
+        if len(staged) < len(ids) or not all(staged.values()):
+            for path in staged.values():
+                if path:
+                    path.unlink()
     if not all(staged.values()):
-        for path in staged.values():
-            if path:
-                path.unlink()
         print("a render failed; no thumbnail was replaced")
         return 1
     for cid, path in staged.items():

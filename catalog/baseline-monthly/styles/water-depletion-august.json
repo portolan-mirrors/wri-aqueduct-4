@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-monthly: Water depletion in August",
   "metadata": {
-    "portolan:collection": "baseline-monthly"
+    "portolan:collection": "baseline-monthly",
+    "description": "Category of `bwd_08_label`, the ratio of consumption to available blue water in August."
   },
   "sources": {
     "baseline-monthly": {

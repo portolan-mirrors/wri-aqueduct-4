@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-annual: Baseline water stress",
   "metadata": {
-    "portolan:collection": "baseline-annual"
+    "portolan:collection": "baseline-annual",
+    "description": "Category of `bws_label`: the ratio of total water demand to available renewable supply. Pale yellow is low (<10%), dark red is extremely high (>80%). Grey is arid and low water use, dark grey is no data."
   },
   "sources": {
     "baseline-annual": {

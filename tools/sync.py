@@ -38,7 +38,7 @@ rebuild (only when the zip changed, or with --force)
        only for the changed collections), then tools/thumbnail.py if a
        chiitiler server is up (all thumbnails replaced or none).
 
-    On a failure the build report and upstream.json are restored, so a retry
+    On a failure catalog/, the build report and upstream.json are restored, so a retry
     sees the same change. `synced` in upstream.json is the metadata revision
     (every publish); `data_synced` is the last data change.
     5. Stage the files to publish, hard-linked: archives under
@@ -64,6 +64,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -75,6 +76,7 @@ import aqueduct as aq  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = ROOT / "tools" / "upstream.json"
 REPORT = ROOT / "tools" / "build_report.json"
+CATALOG = ROOT / "catalog"
 PUBLIC = "https://data.source.coop/portolan-mirrors/wri-aqueduct-4"
 ZIP_LINK = re.compile(r"https://files\.wri\.org/aqueduct/[A-Za-z0-9._-]+\.zip")
 
@@ -158,12 +160,20 @@ def download(url: str, dest: Path) -> str | None:
     return sha256_multihash(dest)
 
 
+def same_rows(a: Path, b: Path) -> bool:
+    """True when two GeoParquet files hold the same rows (bytes may differ)."""
+    import build_data
+    con = build_data.connect("4GB")
+    return build_data.table_hash(con, a) == build_data.table_hash(con, b)
+
+
 def archive_current(cid: str, label: str, stage: Path, rebuilt: Path) -> Path:
     """Download the published GeoParquet, verify it, stage it as a version.
 
-    If the bucket already serves the rebuilt file (an earlier run uploaded the
+    If the bucket already serves the rebuilt rows (an earlier run uploaded the
     data and failed before the metadata), the archive that run uploaded is
-    fetched and verified instead, so the sync resumes.
+    fetched and verified instead, so the sync resumes. The rows are compared,
+    not the bytes, since two builds of the same rows need not be byte-equal.
     """
     coll = json.loads((ROOT / "catalog" / cid / "collection.json").read_text())
     want = coll["assets"]["data"]["file:checksum"]
@@ -171,8 +181,8 @@ def archive_current(cid: str, label: str, stage: Path, rebuilt: Path) -> Path:
     got = download(f"{PUBLIC}/{cid}/{cid}.parquet", dest)
     if got == want:
         return dest
-    if got == sha256_multihash(rebuilt):
-        print(f"{cid}: the bucket already serves the rebuilt file; checking the archive "
+    if got is not None and same_rows(dest, rebuilt):
+        print(f"{cid}: the bucket already serves the rebuilt rows; checking the archive "
               "an earlier run uploaded")
         got = download(f"{PUBLIC}/{cid}/versions/{label}.parquet", dest)
         if got == want:
@@ -228,24 +238,30 @@ def main() -> int:
     # bucket from an older one. `data_synced` advances only with the data.
     new.update(checked=stamp, synced=stamp, data_synced=data_synced)
     new["zip"]["sha256"] = old["zip"].get("sha256")
-    if not (zip_changed or args.force):
-        print(f"recording the accepted links {to_record}; the zip is unchanged")
-        UPSTREAM.write_text(json.dumps(new, indent=1) + "\n")
-        subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py")], check=True)
-        output(changed="metadata")
-        return 0
-
     work = args.work.resolve()
+    # Snapshot every file a sync can change, so a failure anywhere leaves the
+    # checkout as it was and a retry sees the same change.
     saved = {path: path.read_text() for path in (REPORT, UPSTREAM)}
+    snapshot = Path(tempfile.mkdtemp(prefix="sync-catalog-"))
+    shutil.copytree(CATALOG, snapshot / "catalog")
     try:
+        if not (zip_changed or args.force):
+            print(f"recording the accepted links {to_record}; the zip is unchanged")
+            UPSTREAM.write_text(json.dumps(new, indent=1) + "\n")
+            subprocess.run([sys.executable, str(ROOT / "tools" / "make_catalog.py")], check=True)
+            output(changed="metadata")
+            return 0
         return rebuild(work, old, new, stamp, data_synced)
     except BaseException:
-        # Leave the state files as they were, so a retry sees the same change.
         for path, text in saved.items():
             path.write_text(text)
-        print("sync failed: tools/build_report.json and tools/upstream.json restored; "
-              "check catalog/ with git status before retrying", file=sys.stderr)
+        shutil.rmtree(CATALOG)
+        shutil.copytree(snapshot / "catalog", CATALOG)
+        print("sync failed: catalog/, tools/build_report.json and tools/upstream.json "
+              "restored", file=sys.stderr)
         raise
+    finally:
+        shutil.rmtree(snapshot, ignore_errors=True)
 
 
 def rebuild(work: Path, old: dict, new: dict, stamp: str, data_synced: str) -> int:

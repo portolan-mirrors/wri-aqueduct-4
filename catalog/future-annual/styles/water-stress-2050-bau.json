@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 future-annual: Water stress 2050, business as usual",
   "metadata": {
-    "portolan:collection": "future-annual"
+    "portolan:collection": "future-annual",
+    "description": "Category of `bau50_ws_x_l`: projected water stress for 2050 (2035-2065) under SSP3-7.0, median of five climate models."
   },
   "sources": {
     "future-annual": {

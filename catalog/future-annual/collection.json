@@ -9,7 +9,7 @@
   ],
   "id": "future-annual",
   "title": "Aqueduct 4.0 future annual water risk projections",
-  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 projected available blue water, gross water demand, water stress, water depletion, interannual variability and seasonal variability for 2030, 2050 and 2080 under three CMIP6 scenarios (optimistic SSP1-2.6, business as usual SSP3-7.0, pessimistic SSP5-8.5), each the median of five climate models. Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
+  "description": "[World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0: projected available blue water, gross water demand, water stress, water depletion, interannual variability and seasonal variability for 2030, 2050 and 2080 under three CMIP6 scenarios (optimistic SSP1-2.6, business as usual SSP3-7.0, pessimistic SSP5-8.5), each the median of five climate models. Each of the 16,395 rows is a HydroBASINS level 6 sub-basin, keyed by its Pfafstetter code `pfaf_id`. GeoParquet with a PMTiles copy for maps, converted from WRI's [Aqueduct 4.0 data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with every value unchanged. Methods are in the [technical note](https://doi.org/10.46830/writn.23.00061) and the columns in WRI's [data dictionary](https://github.com/wri/Aqueduct40/blob/master/data_dictionary_water-risk-atlas.md). Read the [agent guide](AGENTS.md) before you query: -9999 means no data in most numeric columns, but not in all.",
   "license": "CC-BY-4.0",
   "keywords": [
     "Aqueduct",
@@ -93,8 +93,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 94272971,
-      "file:checksum": "1220d0761a057cccddd929636ec8aba4a639a5de93fb43318da0e4d6fc5f17f6378d",
+      "file:size": 94272979,
+      "file:checksum": "1220563302f2dbbbad8a11b493a844e1d497e282711267c1c2f03bda807979124138",
       "pmtiles:layers": [
         "future-annual"
       ]
@@ -108,8 +108,8 @@
         "style",
         "default"
       ],
-      "file:size": 1309,
-      "file:checksum": "12203ddba9d12f0dbba872f4439123cc4a834e143645b819d12f2afd9bead1936e1a"
+      "file:size": 1450,
+      "file:checksum": "122077f2bc91ed7ec52172e03c83aee7f806188ab7a2230e6083406116ddc8234d8a"
     },
     "style-water-stress-2080-pessimistic": {
       "href": "./styles/water-stress-2080-pessimistic.json",
@@ -119,8 +119,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1319,
-      "file:checksum": "1220f0d92779a2eadd406be8b9a16867a21fac95594213828be66a03f02c770a7a90"
+      "file:size": 1429,
+      "file:checksum": "122019dcdede4d635d0d105a361111c51f8fd41770ef3985addb2dccb8ca5fb63252"
     },
     "style-water-stress-2030-optimistic": {
       "href": "./styles/water-stress-2030-optimistic.json",
@@ -130,8 +130,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1316,
-      "file:checksum": "1220fc02e1c389a0698515facd911cd7fb6e90dcd52fc545797bfd063fbf8d4cff11"
+      "file:size": 1426,
+      "file:checksum": "122042f3789d48035ddf3e88408d8b748121a99d17336abdbc404dce2487a203ccf9"
     },
     "style-seasonal-variability-2050-bau": {
       "href": "./styles/seasonal-variability-2050-bau.json",
@@ -141,8 +141,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1333,
-      "file:checksum": "12208b779cf13768559a7e95eec174d3513d6a4e30818aa96b1f003c24d9012ed929"
+      "file:size": 1461,
+      "file:checksum": "122093c3384d0e1df0260e8e7450997a650d46cb4bfabf005f123af27a46ce3d8051"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -293,7 +293,7 @@
     {
       "name": "bau30_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_ba_x_l",
@@ -303,7 +303,7 @@
     {
       "name": "bau50_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_ba_x_l",
@@ -313,7 +313,7 @@
     {
       "name": "bau80_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_ba_x_l",
@@ -323,7 +323,7 @@
     {
       "name": "opt30_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_ba_x_l",
@@ -333,7 +333,7 @@
     {
       "name": "opt50_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_ba_x_l",
@@ -343,7 +343,7 @@
     {
       "name": "opt80_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_ba_x_l",
@@ -353,7 +353,7 @@
     {
       "name": "pes30_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_ba_x_l",
@@ -363,7 +363,7 @@
     {
       "name": "pes50_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_ba_x_l",
@@ -373,7 +373,7 @@
     {
       "name": "pes80_ba_x_r",
       "type": "float64",
-      "description": "Available blue water, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value."
+      "description": "Available blue water, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: renewable supply with upstream consumption removed. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_ba_x_l",
@@ -383,7 +383,7 @@
     {
       "name": "bau30_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau30_ww_x_l",
@@ -393,7 +393,7 @@
     {
       "name": "bau50_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau50_ww_x_l",
@@ -403,7 +403,7 @@
     {
       "name": "bau80_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "bau80_ww_x_l",
@@ -413,7 +413,7 @@
     {
       "name": "opt30_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt30_ww_x_l",
@@ -423,7 +423,7 @@
     {
       "name": "opt50_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt50_ww_x_l",
@@ -433,7 +433,7 @@
     {
       "name": "opt80_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "opt80_ww_x_l",
@@ -443,7 +443,7 @@
     {
       "name": "pes30_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes30_ww_x_l",
@@ -453,7 +453,7 @@
     {
       "name": "pes50_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes50_ww_x_l",
@@ -463,7 +463,7 @@
     {
       "name": "pes80_ww_x_r",
       "type": "float64",
-      "description": "Gross water demand, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value."
+      "description": "Gross water demand, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: cm/year: gross withdrawal of all four sectors. Null where WRI's table has no value for the polygon."
     },
     {
       "name": "pes80_ww_x_l",
@@ -473,7 +473,7 @@
     {
       "name": "bau30_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 368 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bau30_ws_x_s",
@@ -493,7 +493,7 @@
     {
       "name": "bau50_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 428 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bau50_ws_x_s",
@@ -513,7 +513,7 @@
     {
       "name": "bau80_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 475 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bau80_ws_x_s",
@@ -533,7 +533,7 @@
     {
       "name": "opt30_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 384 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "opt30_ws_x_s",
@@ -553,7 +553,7 @@
     {
       "name": "opt50_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 375 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "opt50_ws_x_s",
@@ -573,7 +573,7 @@
     {
       "name": "opt80_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 435 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "opt80_ws_x_s",
@@ -593,7 +593,7 @@
     {
       "name": "pes30_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 375 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "pes30_ws_x_s",
@@ -613,7 +613,7 @@
     {
       "name": "pes50_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 412 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "pes50_ws_x_s",
@@ -633,7 +633,7 @@
     {
       "name": "pes80_ws_x_r",
       "type": "float64",
-      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water stress, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of gross demand to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 414 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "pes80_ws_x_s",
@@ -653,7 +653,7 @@
     {
       "name": "bau30_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2030 (2015-2045), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 368 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bau30_wd_x_s",
@@ -673,7 +673,7 @@
     {
       "name": "bau50_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2050 (2035-2065), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 428 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bau50_wd_x_s",
@@ -693,7 +693,7 @@
     {
       "name": "bau80_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2080 (2065-2095), business as usual scenario (SSP3-7.0), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 475 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "bau80_wd_x_s",
@@ -713,7 +713,7 @@
     {
       "name": "opt30_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2030 (2015-2045), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 384 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "opt30_wd_x_s",
@@ -733,7 +733,7 @@
     {
       "name": "opt50_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2050 (2035-2065), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 375 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "opt50_wd_x_s",
@@ -753,7 +753,7 @@
     {
       "name": "opt80_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2080 (2065-2095), optimistic scenario (SSP1-2.6), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 435 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "opt80_wd_x_s",
@@ -773,7 +773,7 @@
     {
       "name": "pes30_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2030 (2015-2045), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 375 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "pes30_wd_x_s",
@@ -793,7 +793,7 @@
     {
       "name": "pes50_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2050 (2035-2065), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 412 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "pes50_wd_x_s",
@@ -813,7 +813,7 @@
     {
       "name": "pes80_wd_x_r",
       "type": "float64",
-      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon."
+      "description": "Water depletion, 2080 (2065-2095), pessimistic scenario (SSP5-8.5), median of five CMIP6 climate models. Raw value. Unit: ratio of consumption to available blue water, as a fraction; 1 marks arid and low water use (category -1). Null where WRI's table has no value for the polygon. 9999 in 414 rows, all category 4 in this release; WRI does not document it, so exclude it before averaging."
     },
     {
       "name": "pes80_wd_x_s",

@@ -2,7 +2,8 @@
   "version": 8,
   "name": "Aqueduct 4.0 baseline-annual: Overall water risk (default weights)",
   "metadata": {
-    "portolan:collection": "baseline-annual"
+    "portolan:collection": "baseline-annual",
+    "description": "Category of `w_awr_def_tot_label`: all 13 indicators combined with WRI's default weights, then remapped by quantile to five classes."
   },
   "sources": {
     "baseline-annual": {

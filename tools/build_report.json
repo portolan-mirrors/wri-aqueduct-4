@@ -8,6 +8,12 @@
   "rows": 68506,
   "csv_rows": 68510,
   "csv_exact_duplicates_dropped": 4,
+  "csv_duplicate_keys": [
+   28614,
+   28615,
+   28616,
+   28617
+  ],
   "polygons": 68506,
   "invalid_polygons_repaired": 1531,
   "polygons_without_csv_row": 0,
@@ -2879,12 +2885,19 @@
      16172
     ]
    ]
+  },
+  "sentinel_9999": {
+   "bws_raw": 1334,
+   "bwd_raw": 1334
   }
  },
  "baseline-monthly": {
   "rows": 16395,
   "csv_rows": 15834,
   "csv_exact_duplicates_dropped": 1,
+  "csv_duplicate_keys": [
+   353020
+  ],
   "polygons": 16395,
   "invalid_polygons_repaired": 1246,
   "polygons_without_csv_row": 563,
@@ -4977,12 +4990,39 @@
      563
     ]
    ]
+  },
+  "sentinel_9999": {
+   "bws_01_raw": 407,
+   "bwd_01_raw": 407,
+   "bws_02_raw": 447,
+   "bwd_02_raw": 447,
+   "bws_03_raw": 419,
+   "bwd_03_raw": 419,
+   "bws_04_raw": 418,
+   "bwd_04_raw": 418,
+   "bws_05_raw": 426,
+   "bwd_05_raw": 426,
+   "bws_06_raw": 435,
+   "bwd_06_raw": 435,
+   "bws_07_raw": 393,
+   "bwd_07_raw": 393,
+   "bws_08_raw": 455,
+   "bwd_08_raw": 455,
+   "bws_09_raw": 493,
+   "bwd_09_raw": 493,
+   "bws_10_raw": 450,
+   "bwd_10_raw": 450,
+   "bws_11_raw": 414,
+   "bwd_11_raw": 414,
+   "bws_12_raw": 387,
+   "bwd_12_raw": 387
   }
  },
  "future-annual": {
   "rows": 16395,
   "csv_rows": 16395,
   "csv_exact_duplicates_dropped": 0,
+  "csv_duplicate_keys": [],
   "polygons": 16395,
   "invalid_polygons_repaired": 1246,
   "polygons_without_csv_row": 0,
@@ -5927,6 +5967,717 @@
    ]
   },
   "labels": {
+   "bau30_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     999
+    ],
+    [
+     null,
+     "10-30 cm",
+     2410
+    ],
+    [
+     null,
+     "100-300 cm",
+     2181
+    ],
+    [
+     null,
+     "3-10 cm",
+     1611
+    ],
+    [
+     null,
+     "30-100 cm",
+     3078
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1485
+    ],
+    [
+     null,
+     "< 1 cm",
+     2007
+    ],
+    [
+     null,
+     ">1000 cm",
+     2061
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "bau50_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1053
+    ],
+    [
+     null,
+     "10-30 cm",
+     2389
+    ],
+    [
+     null,
+     "100-300 cm",
+     2170
+    ],
+    [
+     null,
+     "3-10 cm",
+     1585
+    ],
+    [
+     null,
+     "30-100 cm",
+     3099
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1476
+    ],
+    [
+     null,
+     "< 1 cm",
+     2003
+    ],
+    [
+     null,
+     ">1000 cm",
+     2057
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "bau80_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1065
+    ],
+    [
+     null,
+     "10-30 cm",
+     2397
+    ],
+    [
+     null,
+     "100-300 cm",
+     2151
+    ],
+    [
+     null,
+     "3-10 cm",
+     1546
+    ],
+    [
+     null,
+     "30-100 cm",
+     3168
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1479
+    ],
+    [
+     null,
+     "< 1 cm",
+     1946
+    ],
+    [
+     null,
+     ">1000 cm",
+     2080
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "opt30_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1012
+    ],
+    [
+     null,
+     "10-30 cm",
+     2364
+    ],
+    [
+     null,
+     "100-300 cm",
+     2172
+    ],
+    [
+     null,
+     "3-10 cm",
+     1577
+    ],
+    [
+     null,
+     "30-100 cm",
+     3077
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1490
+    ],
+    [
+     null,
+     "< 1 cm",
+     2085
+    ],
+    [
+     null,
+     ">1000 cm",
+     2055
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "opt50_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     980
+    ],
+    [
+     null,
+     "10-30 cm",
+     2408
+    ],
+    [
+     null,
+     "100-300 cm",
+     2191
+    ],
+    [
+     null,
+     "3-10 cm",
+     1603
+    ],
+    [
+     null,
+     "30-100 cm",
+     3057
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1495
+    ],
+    [
+     null,
+     "< 1 cm",
+     2017
+    ],
+    [
+     null,
+     ">1000 cm",
+     2081
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "opt80_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1050
+    ],
+    [
+     null,
+     "10-30 cm",
+     2394
+    ],
+    [
+     null,
+     "100-300 cm",
+     2169
+    ],
+    [
+     null,
+     "3-10 cm",
+     1541
+    ],
+    [
+     null,
+     "30-100 cm",
+     3084
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1475
+    ],
+    [
+     null,
+     "< 1 cm",
+     2030
+    ],
+    [
+     null,
+     ">1000 cm",
+     2089
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "pes30_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     992
+    ],
+    [
+     null,
+     "10-30 cm",
+     2400
+    ],
+    [
+     null,
+     "100-300 cm",
+     2184
+    ],
+    [
+     null,
+     "3-10 cm",
+     1598
+    ],
+    [
+     null,
+     "30-100 cm",
+     3055
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1476
+    ],
+    [
+     null,
+     "< 1 cm",
+     2073
+    ],
+    [
+     null,
+     ">1000 cm",
+     2054
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "pes50_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1015
+    ],
+    [
+     null,
+     "10-30 cm",
+     2428
+    ],
+    [
+     null,
+     "100-300 cm",
+     2180
+    ],
+    [
+     null,
+     "3-10 cm",
+     1599
+    ],
+    [
+     null,
+     "30-100 cm",
+     3050
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1502
+    ],
+    [
+     null,
+     "< 1 cm",
+     1991
+    ],
+    [
+     null,
+     ">1000 cm",
+     2067
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "pes80_ba_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1058
+    ],
+    [
+     null,
+     "10-30 cm",
+     2446
+    ],
+    [
+     null,
+     "100-300 cm",
+     2121
+    ],
+    [
+     null,
+     "3-10 cm",
+     1550
+    ],
+    [
+     null,
+     "30-100 cm",
+     3205
+    ],
+    [
+     null,
+     "300-1000 cm",
+     1517
+    ],
+    [
+     null,
+     "< 1 cm",
+     1870
+    ],
+    [
+     null,
+     ">1000 cm",
+     2065
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "bau30_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1813
+    ],
+    [
+     null,
+     "10-30 cm",
+     1177
+    ],
+    [
+     null,
+     "3-10 cm",
+     2130
+    ],
+    [
+     null,
+     "< 1 cm",
+     10197
+    ],
+    [
+     null,
+     ">30 cm",
+     515
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "bau50_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1961
+    ],
+    [
+     null,
+     "10-30 cm",
+     1311
+    ],
+    [
+     null,
+     "3-10 cm",
+     2221
+    ],
+    [
+     null,
+     "< 1 cm",
+     9775
+    ],
+    [
+     null,
+     ">30 cm",
+     564
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "bau80_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     2046
+    ],
+    [
+     null,
+     "10-30 cm",
+     1367
+    ],
+    [
+     null,
+     "3-10 cm",
+     2355
+    ],
+    [
+     null,
+     "< 1 cm",
+     9459
+    ],
+    [
+     null,
+     ">30 cm",
+     605
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "opt30_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1775
+    ],
+    [
+     null,
+     "10-30 cm",
+     1183
+    ],
+    [
+     null,
+     "3-10 cm",
+     2092
+    ],
+    [
+     null,
+     "< 1 cm",
+     10275
+    ],
+    [
+     null,
+     ">30 cm",
+     507
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "opt50_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1864
+    ],
+    [
+     null,
+     "10-30 cm",
+     1287
+    ],
+    [
+     null,
+     "3-10 cm",
+     2143
+    ],
+    [
+     null,
+     "< 1 cm",
+     9993
+    ],
+    [
+     null,
+     ">30 cm",
+     545
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "opt80_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1926
+    ],
+    [
+     null,
+     "10-30 cm",
+     1355
+    ],
+    [
+     null,
+     "3-10 cm",
+     2150
+    ],
+    [
+     null,
+     "< 1 cm",
+     9834
+    ],
+    [
+     null,
+     ">30 cm",
+     567
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "pes30_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1778
+    ],
+    [
+     null,
+     "10-30 cm",
+     1187
+    ],
+    [
+     null,
+     "3-10 cm",
+     2108
+    ],
+    [
+     null,
+     "< 1 cm",
+     10239
+    ],
+    [
+     null,
+     ">30 cm",
+     520
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "pes50_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1860
+    ],
+    [
+     null,
+     "10-30 cm",
+     1360
+    ],
+    [
+     null,
+     "3-10 cm",
+     2122
+    ],
+    [
+     null,
+     "< 1 cm",
+     9918
+    ],
+    [
+     null,
+     ">30 cm",
+     572
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
+   "pes80_ww_x_l": [
+    [
+     null,
+     "1-3 cm",
+     1925
+    ],
+    [
+     null,
+     "10-30 cm",
+     1465
+    ],
+    [
+     null,
+     "3-10 cm",
+     2108
+    ],
+    [
+     null,
+     "< 1 cm",
+     9710
+    ],
+    [
+     null,
+     ">30 cm",
+     624
+    ],
+    [
+     null,
+     null,
+     563
+    ]
+   ],
    "bau30_ws_x_l": [
     [
      -1,
@@ -7259,6 +8010,26 @@
      563
     ]
    ]
+  },
+  "sentinel_9999": {
+   "bau30_ws_x_r": 368,
+   "bau50_ws_x_r": 428,
+   "bau80_ws_x_r": 475,
+   "opt30_ws_x_r": 384,
+   "opt50_ws_x_r": 375,
+   "opt80_ws_x_r": 435,
+   "pes30_ws_x_r": 375,
+   "pes50_ws_x_r": 412,
+   "pes80_ws_x_r": 414,
+   "bau30_wd_x_r": 368,
+   "bau50_wd_x_r": 428,
+   "bau80_wd_x_r": 475,
+   "opt30_wd_x_r": 384,
+   "opt50_wd_x_r": 375,
+   "opt80_wd_x_r": 435,
+   "pes30_wd_x_r": 375,
+   "pes50_wd_x_r": 412,
+   "pes80_wd_x_r": 414
   }
  }
 }

@@ -28,14 +28,18 @@ Take one row per `pfaf_id` (for example `any_value(bws_cat)`) before you join ba
 
 ## Quirks that produce silently wrong answers
 
-- **-9999 is no data** in most `raw`, `score` and `cat` columns, with a `label` of "No Data" (or "No data" in the grouped scores). Two exceptions: in groundwater table decline (`gtd_*`) category -9999 is "Insignificant Trend", a result rather than missing data; and `bws_raw` / `bwd_raw` (and their monthly forms) hold an undocumented 9999 in some category 4 rows. `table:columns` in each collection.json lists every column's special values. For an average of a raw value, filter both ends: `WHERE <ind>_cat BETWEEN 0 AND 4 AND <ind>_raw < 9999`. For counts or maps by category, keep categories -1 and -9999 and report them as their labels.
+- **-9999 is no data** in most `raw`, `score` and `cat` columns, with a `label` of "No Data" (or "No data" in the grouped scores). Two exceptions: in groundwater table decline (`gtd_*`) category -9999 is "Insignificant Trend", a result rather than missing data; and `bws_raw` / `bwd_raw` (and their monthly forms) hold an undocumented 9999 in some category 4 rows. `table:columns` in each collection.json lists every column's special values. For an average of a raw value, drop both sentinels: `WHERE <ind>_raw NOT IN (-9999, 9999)`. Category -1 needs a decision per indicator: for `bws` and `bwd` its raw value 1 is a placeholder and for `ucw` its raw value -1 is a code, so drop it there; for `cfr` it is "No Risk" with raw value 0, a real zero to keep. For counts or maps by category, keep every category and report it by its label.
 - **Category -1 is not low risk.** It is "Arid and Low Water Use" for water stress and depletion (raw value 1, score 5), "No Risk" for coastal flood risk and "No to Low Wastewater Collected" for untreated wastewater ([technical note](https://doi.org/10.46830/writn.23.00061), "Conversion to risk categories").
 - **Raw ratios are fractions**, not percentages: `bws_raw` 0.4 is 40%. The labels give the thresholds in percent.
 - **Labels differ in spelling between files.** Baseline files write "Low - Medium (10-20%)", future-annual writes "Low-medium (10-20%)". Compare the integer categories, not the labels.
-- **Null is not -9999.** 563 sub-basins have null in every indicator column of baseline-monthly and future-annual; most are in Greenland. In baseline-monthly the polygon has no row in WRI's table at all; in future-annual WRI's table has the row with empty values. The check below counts them:
+- **Null is not -9999.** Some sub-basins have null in every indicator column of baseline-monthly and future-annual, the same sub-basins in both. In baseline-monthly the polygon has no row in WRI's table at all; in future-annual WRI's table has the row with empty values. The largest group is in Greenland; this counts them by country (through baseline-annual's `gid_0`):
 
 ```sql
-SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/future-annual/future-annual.parquet') WHERE bau50_ws_x_r IS NULL;
+SELECT b.gid_0, count(DISTINCT f.pfaf_id) AS null_sub_basins
+FROM read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/future-annual/future-annual.parquet') f
+LEFT JOIN read_parquet('https://data.source.coop/portolan-mirrors/wri-aqueduct-4/baseline-annual/baseline-annual.parquet') b USING (pfaf_id)
+WHERE f.bau50_ws_x_r IS NULL
+GROUP BY ALL ORDER BY null_sub_basins DESC LIMIT 5;
 ```
 
 - **`pfaf_id` -9999** in baseline-annual marks pieces outside every sub-basin (mostly Antarctica); `gid_1` is the string '-9999' and `aqid` -9999 where a piece is outside any province or aquifer. In `string_id` the same gaps read `None`.
