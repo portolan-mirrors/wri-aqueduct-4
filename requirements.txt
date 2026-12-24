@@ -1,0 +1,3 @@
+duckdb==2.0.1
+pyyaml
+boto3
