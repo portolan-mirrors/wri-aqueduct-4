@@ -1,0 +1,225 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/wri-aqueduct-4/catalog",
+ "repo": "/home/ubuntu/wri-aqueduct-4",
+ "grade": "D",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid: 0 errors, 0 warnings, 3 info (PTL-PRO-002)."
+ },
+ "invented_claims": 2,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid clean; every table:columns entry described with measured category values; joins documented."
+  },
+  "honesty": {
+   "grade": "D",
+   "summary": "Two contradicted statements (national-value list; PMTiles column note) plus hand-written counts."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "READMEs and AGENTS at every level with schema, quickstart, limitations, joins, CRS, quirks, provenance; minor template grammar slip."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "15 queries against published URLs all run; joins across collections, bbox-covering point query, UNPIVOT."
+  },
+  "visuals": {
+   "grade": "B",
+   "summary": "Good thumbnails and 12 data-driven styles, distinct default palettes; style JSON lacks descriptions; legend check could not run locally."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "Three collections, one dataset each, short ids, descriptive titles."
+  },
+  "maintenance": {
+   "grade": "B",
+   "summary": "updated, via, contact, nav links present and docs generated; data hrefs unverifiable in the local tree."
+  },
+  "concision": {
+   "grade": "A",
+   "summary": "No filler; README similarity at most 0.78; AGENTS do not repeat JSON."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "Repo builds the catalog (tools/make_catalog.py); vcs and issues links match the remote (/repo/vcs_link_matches_remote)."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "ci.yml runs rashid on pull_request; docs-check.yml runs tests/test_queries.py against the bucket weekly."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "icon.png 64x64 loads, clear at small size (viewed)."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "Limitations and WRI cautions stated, but no suggested/inappropriate uses section and no quantified accuracy (WRI states none exists, which is said)."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "Root README and 'What the data describes' explain the world the data represents."
+   },
+   "experience": {
+    "met": null,
+    "evidence": "Thumbnails pass visual review and styles differ, but legend checks could not run locally."
+   }
+  }
+ },
+ "computation": [
+  "1. ceiling: none (rashid 0 errors, 0 warnings)",
+  "2. areas: MC A, honesty D, docs A, access A, visuals B, org A, maintenance B, concision A",
+  "3. lowest D; 5 of the other 7 areas are A, raise to C",
+  "4. honesty cap: 2 invented claims -> D",
+  "5. ceiling none -> D",
+  "6. not A, skip",
+  "7. not A, skip"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "contradicted",
+   "where": {
+    "node": "baseline-annual",
+    "file": "docs/baseline-annual/README.md",
+    "line": 72
+   },
+   "quote": "Several indicators are national values (for example `rri`, `udw`, `usa`, `ucw`) spread over every polygon of a country",
+   "fact": "/nodes/1/table_row_count",
+   "evidence": "Measured on the published GeoParquet: udw_raw has more than one distinct value inside 201 of 228 countries and usa_raw inside 202 of 228; only rri and ucw are constant per country (0 of 228).",
+   "fix": "Name only rri and ucw as national values and say udw and usa vary within countries."
+  },
+  {
+   "id": "F2",
+   "area": "honesty",
+   "severity": "invented",
+   "kind": "contradicted",
+   "where": {
+    "node": "baseline-annual",
+    "file": "docs/baseline-annual/README.md",
+    "line": 78
+   },
+   "quote": "The PMTiles carry a subset of the columns (identifiers and labels)",
+   "fact": "/nodes/1/assets",
+   "evidence": "The pmtiles asset description in collection.json lists category columns too (for example bws_cat); tools/build_report.json tile_columns includes *_cat columns in every collection. Same sentence in all three READMEs.",
+   "fix": "Generate the processing note from tile_columns so it names identifiers, categories and labels."
+  },
+  {
+   "id": "F3",
+   "area": "visuals",
+   "severity": "minor",
+   "kind": "missing",
+   "where": {
+    "node": "baseline-annual",
+    "file": "catalog/baseline-annual/styles/water-stress.json",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/nodes/1/styles/0/has_description",
+   "evidence": "has_description is false for every style in all three collections; the description exists only on the collection asset, not in the style JSON.",
+   "fix": "Write metadata.description into each style JSON."
+  },
+  {
+   "id": "F4",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "baseline-annual",
+    "file": "docs/baseline-annual/README.md",
+    "line": null
+   },
+   "quote": "the raw column holds the measured trend or -9999 (9,831 of the 60,240 such rows)",
+   "fact": null,
+   "evidence": "Correct today (measured 9,831 of 60,240) but hand-written in tools/make_catalog.py INDICATORS, not generated from the build report.",
+   "fix": "Drop the counts or generate them from the build report."
+  },
+  {
+   "id": "F5",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "baseline-monthly",
+    "file": "docs/baseline-monthly/AGENTS.md",
+    "line": null
+   },
+   "quote": "563 sub-basins have a polygon and null in every indicator column",
+   "fact": null,
+   "evidence": "Correct today; the hand-written AGENTS.md files repeat 563 (and future-annual adds 'Most are in Greenland', root also) with no adjacent query; only the root guide has a counting query, and none supports the Greenland share.",
+   "fix": "Point to the root guide's query and add a query for the Greenland share."
+  },
+  {
+   "id": "F6",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "weak",
+   "where": {
+    "node": "baseline-annual",
+    "file": "docs/baseline-annual/README.md",
+    "line": null
+   },
+   "quote": "Aqueduct 4.0 the 13 baseline water risk indicators",
+   "fact": "/nodes/1/description",
+   "evidence": "The generated description sentence is ungrammatical in all three collections; monthly provenance also reads 'repeats 1 rows'.",
+   "fix": "Fix the description template ('Aqueduct 4.0: the ...') and pluralise the duplicate count."
+  },
+  {
+   "id": "F7",
+   "area": "maintenance",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "baseline-annual",
+    "file": "catalog/baseline-annual/collection.json",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/links/broken",
+   "evidence": "Six data/pmtiles hrefs are 404 in the local tree because the bytes live only in the bucket (by design); a HEAD of each published URL returned 200 with Content-Length equal to file:size. Legend and PMTiles header checks could not run locally for the same reason.",
+   "fix": "Grade with the published data files present at their relative paths so the collector checks links, legends and tiles."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   ".",
+   "baseline-annual",
+   "baseline-monthly",
+   "future-annual"
+  ],
+  "claims_checked": 24,
+  "unverified": [
+   {
+    "quote": "WRI states that Aqueduct risk indicators cannot be measured directly and have not been validated (README.xlsx in the download, Cautions 1).",
+    "where": {
+     "node": "baseline-annual",
+     "file": "docs/baseline-annual/README.md",
+     "line": 70
+    },
+    "reason": "README.xlsx is inside the zip, not saved with the facts; the builder read it earlier but this pass did not reopen it."
+   }
+  ]
+ }
+}
