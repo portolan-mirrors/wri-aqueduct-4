@@ -407,18 +407,22 @@ def main() -> None:
     report.update(new)
     report["_source"] = source
     tmp_report = report_path.with_suffix(".json.tmp")
-    tmp_report.write_text(json.dumps(report, indent=1, default=str) + "\n")
-    publish.mkdir(parents=True, exist_ok=True)
-    marker.write_text(source["zip_sha256"] + "\n")
-    for cid in new:
-        dest = publish / cid
-        dest.mkdir(parents=True, exist_ok=True)
-        for f in (staging / cid).iterdir():
-            f.replace(dest / f.name)
-    tmp_report.replace(report_path)
-    stamp.write_text(json.dumps(source) + "\n")
-    marker.unlink()
-    shutil.rmtree(staging)
+    try:
+        tmp_report.write_text(json.dumps(report, indent=1, default=str) + "\n")
+        publish.mkdir(parents=True, exist_ok=True)
+        marker.write_text(source["zip_sha256"] + "\n")
+        for cid in new:
+            dest = publish / cid
+            dest.mkdir(parents=True, exist_ok=True)
+            for f in (staging / cid).iterdir():
+                f.replace(dest / f.name)
+        tmp_report.replace(report_path)
+        stamp.write_text(json.dumps(source) + "\n")
+        marker.unlink()
+    finally:
+        # The marker, if still there, tells the next run what happened.
+        shutil.rmtree(staging, ignore_errors=True)
+        tmp_report.unlink(missing_ok=True)
     print(f"wrote {report_path}")
 
 

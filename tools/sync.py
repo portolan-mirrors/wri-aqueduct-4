@@ -64,7 +64,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -137,6 +136,17 @@ def sha256_multihash(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return "1220" + h.hexdigest()
+
+
+def generated_files() -> list[Path]:
+    """The catalog files tools/make_catalog.py and tools/thumbnail.py write."""
+    out = [CATALOG / "catalog.json", CATALOG / "README.md"]
+    for s in aq.COLLECTIONS:
+        d = CATALOG / s["id"]
+        out += [d / "collection.json", d / "README.md", d / "thumbnail.png"]
+        out += sorted((d / "styles").glob("*.json"))
+        out += sorted(d.glob("*.tmp"))
+    return [p for p in out if p.exists()]
 
 
 def version_label(stamp: str) -> str:
@@ -242,8 +252,7 @@ def main() -> int:
     # Snapshot every file a sync can change, so a failure anywhere leaves the
     # checkout as it was and a retry sees the same change.
     saved = {path: path.read_text() for path in (REPORT, UPSTREAM)}
-    snapshot = Path(tempfile.mkdtemp(prefix="sync-catalog-"))
-    shutil.copytree(CATALOG, snapshot / "catalog")
+    snapshot = {p: p.read_bytes() for p in generated_files()}
     try:
         if not (zip_changed or args.force):
             print(f"recording the accepted links {to_record}; the zip is unchanged")
@@ -255,13 +264,17 @@ def main() -> int:
     except BaseException:
         for path, text in saved.items():
             path.write_text(text)
-        shutil.rmtree(CATALOG)
-        shutil.copytree(snapshot / "catalog", CATALOG)
-        print("sync failed: catalog/, tools/build_report.json and tools/upstream.json "
-              "restored", file=sys.stderr)
+        # Only the generated files: a hand-written AGENTS.md or any other file
+        # edited meanwhile is left alone.
+        for path in generated_files():
+            if path not in snapshot:
+                path.unlink()
+        for path, data in snapshot.items():
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
+        print("sync failed: the generated catalog files, tools/build_report.json and "
+              "tools/upstream.json restored", file=sys.stderr)
         raise
-    finally:
-        shutil.rmtree(snapshot, ignore_errors=True)
 
 
 def rebuild(work: Path, old: dict, new: dict, stamp: str, data_synced: str) -> int:
