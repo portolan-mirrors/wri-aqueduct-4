@@ -146,6 +146,11 @@ def main() -> int:
     if args.data_dir:
         config["data_dir"] = args.data_dir
     base = data_root(config)
+    # tools/build_data.py leaves this marker while it swaps files in; a
+    # publish dir that carries it may mix two builds.
+    if (base / ".promotion-incomplete").exists():
+        print(f"{base} has .promotion-incomplete: a build was interrupted. Rebuild first.")
+        return 1
 
     stale = unedited_sentinels(config)
     if stale:

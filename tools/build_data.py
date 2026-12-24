@@ -36,7 +36,9 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+import tempfile
 import zipfile
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -54,6 +56,10 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+INCOMPLETE = ".promotion-incomplete"
+SOURCE_STAMP = ".source.json"
+
+
 def lit(value) -> str:
     """A SQL string literal."""
     return "'" + str(value).replace("'", "''") + "'"
@@ -69,7 +75,7 @@ def valid_zip(path: Path) -> bool:
     try:
         with zipfile.ZipFile(path) as z:
             return z.testzip() is None
-    except (zipfile.BadZipFile, OSError):
+    except (zipfile.BadZipFile, OSError, zlib.error, EOFError, ValueError):
         return False
 
 
@@ -133,6 +139,24 @@ def check(cond: bool, msg: str) -> None:
         raise SystemExit(f"guard failed: {msg}")
 
 
+def table_hash(con, path: Path) -> str:
+    """Order-independent hash of a built GeoParquet's rows, geometry normalized
+    (automated-catalog-updates skill). Two files with the same rows hash the
+    same even if their bytes differ. tools/sync.py uses it too."""
+    return con.execute(f"""
+        SELECT sum(hash(t)::HUGEINT)::VARCHAR || ':' || count(*)
+        FROM (SELECT * EXCLUDE (bbox) REPLACE (ST_AsWKB(ST_Normalize(geometry)) AS geometry)
+              FROM read_parquet({lit(path)})) t""").fetchone()[0]
+
+
+def connect(memory: str = "16GB"):
+    con = duckdb.connect()
+    con.execute(f"SET memory_limit={lit(memory)}")
+    con.execute("INSTALL spatial; LOAD spatial")
+    con.execute("SET geometry_always_xy = true")
+    return con
+
+
 def label_category(col: str) -> str | None:
     """The category column that a label column names, if it is one."""
     if col.endswith("_label"):
@@ -157,6 +181,8 @@ def build_collection(con, spec: dict, gdb: Path, csv: Path, out_dir: Path, repor
     con.execute("CREATE OR REPLACE TABLE csv AS SELECT DISTINCT * FROM csv_raw")
     n_csv = con.execute("SELECT count(*) FROM csv").fetchone()[0]
     n_keys = con.execute(f"SELECT count(DISTINCT {k}) FROM csv").fetchone()[0]
+    dup_keys = [r[0] for r in con.execute(
+        f"SELECT {k} FROM csv_raw GROUP BY ALL HAVING count(*) > 1 ORDER BY 1").fetchall()]
     check(n_raw == exp["csv_rows"], f"{cid}: CSV has {n_raw} rows, expected {exp['csv_rows']}")
     check(n_csv == n_keys, f"{cid}: {n_csv - n_keys} CSV keys still repeat after dropping exact duplicates")
 
@@ -243,27 +269,25 @@ def build_collection(con, spec: dict, gdb: Path, csv: Path, out_dir: Path, repor
           FROM out
           ORDER BY ST_IsEmpty(geometry),
                    CASE WHEN ST_IsEmpty(geometry) THEN NULL ELSE
-                     ST_Hilbert(geometry, ST_Extent(ST_MakeEnvelope(-180, -90, 180, 90))) END
+                     ST_Hilbert(geometry, ST_Extent(ST_MakeEnvelope(-180, -90, 180, 90))) END,
+                   {k}
         ) TO {lit(final)} (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 4096,
                         GEOPARQUET_VERSION 'NONE', KV_METADATA {{geo: {geo_sql}}})""")
     if tiles:
         subprocess.run(["gpio", "check", "all", str(final)], check=True,
                        stdout=subprocess.DEVNULL)
 
-    # Row hash, order independent, geometry normalized (automated-catalog-updates skill).
-    row_hash = con.execute(f"""
-        SELECT sum(hash(t)::HUGEINT)::VARCHAR || ':' || count(*)
-        FROM (SELECT * EXCLUDE (bbox) REPLACE (ST_AsWKB(ST_Normalize(geometry)) AS geometry)
-              FROM read_parquet({lit(final)})) t""").fetchone()[0]
+    row_hash = table_hash(con, final)
     bbox = con.execute(f"""
         SELECT min(bbox.xmin), min(bbox.ymin), max(bbox.xmax), max(bbox.ymax)
         FROM read_parquet({lit(final)})""").fetchone()
 
     # Category profiles for the style columns, so the styles can be checked
     # against real values (the legend rule).
-    def profile(cat: str, lab: str) -> list:
+    def profile(cat: str | None, lab: str) -> list:
+        catsql = q(cat) if cat else "NULL::INTEGER"
         rows = con.execute(f"""
-            SELECT {q(cat)}, {q(lab)}, count(*) FROM read_parquet({lit(final)})
+            SELECT {catsql}, {q(lab)}, count(*) FROM read_parquet({lit(final)})
             GROUP BY ALL ORDER BY 1 NULLS LAST, 2""").fetchall()
         return [[c, lb, n] for c, lb, n in rows]
 
@@ -271,14 +295,31 @@ def build_collection(con, spec: dict, gdb: Path, csv: Path, out_dir: Path, repor
                 for st in spec["styles"]}
     # Every label column with its category column, so the column descriptions
     # quote the categories each indicator really has.
-    labels = {c: profile(label_category(c), c) for c in cols
-              if label_category(c) in cols}
+    # Labels with no category column (future supply and demand) get a null category.
+    labels = {c: profile(label_category(c) if label_category(c) in cols else None, c)
+              for c in cols if label_category(c)}
+    # How often each numeric column holds WRI's undocumented 9999.
+    num = [c for c, t in types.items() if t in ("DOUBLE", "BIGINT", "INTEGER")
+           and (c.endswith("_raw") or c.endswith("_x_r"))]
+    n9999 = con.execute("SELECT " + ", ".join(
+        f"count(*) FILTER (WHERE {q(c)} = 9999)" for c in num) +
+        f" FROM read_parquet({lit(final)})").fetchone() if num else []
+    sentinel_9999 = {c: n for c, n in zip(num, n9999) if n}
+    # The docs say WRI's 9999 occurs only in category 4; hold the release to it.
+    for c in sentinel_9999:
+        cat = (c[: -len("_raw")] + "_cat" if c.endswith("_raw") else
+               c[: -len("_r")] + "_c" if c.endswith("_x_r") else None)
+        check(cat in cols, f"{cid}: 9999 in {c}, which has no category column")
+        bad9 = con.execute(f"SELECT count(*) FROM read_parquet({lit(final)}) "
+                           f"WHERE {q(c)} = 9999 AND {q(cat)} IS DISTINCT FROM 4").fetchone()[0]
+        check(bad9 == 0, f"{cid}: {bad9} rows have 9999 in {c} outside category 4")
 
     tile_cols = aq.tile_columns(spec, cols)
     report[cid] = {
         "rows": n_out,
         "csv_rows": n_raw,
         "csv_exact_duplicates_dropped": n_raw - n_csv,
+        "csv_duplicate_keys": dup_keys,
         "polygons": n_geom,
         "invalid_polygons_repaired": n_invalid,
         "polygons_without_csv_row": n_unmatched_poly,
@@ -291,6 +332,7 @@ def build_collection(con, spec: dict, gdb: Path, csv: Path, out_dir: Path, repor
         "tile_columns": tile_cols,
         "profiles": profiles,
         "labels": labels,
+        "sentinel_9999": sentinel_9999,
     }
     print(f"   {n_out} rows, {n_invalid} repaired, hash {row_hash}", flush=True)
     if not tiles:
@@ -328,39 +370,55 @@ def main() -> None:
     zip_path = fetch_zip(work, args.zip, args.fresh)
     root = extract(zip_path, work)
     gdb = find_one(root, "*.gdb")
-    con = duckdb.connect()
-    con.execute(f"SET memory_limit='{args.memory}'")
-    con.execute("INSTALL spatial; LOAD spatial")
-    con.execute("SET geometry_always_xy = true")
+    con = connect(args.memory)
     report_path = Path(__file__).resolve().parent / "build_report.json"
     report = json.loads(report_path.read_text()) if report_path.exists() else {}
     source = {"zip": zip_path.name, "zip_sha256": sha256(zip_path),
               "zip_size": zip_path.stat().st_size}
-    # A partial build must come from the zip the other collections came from,
-    # or the report would attribute them to a zip they were not built from.
-    if only and set(only) != set(ids) and report.get("_source", {}).get("zip_sha256") \
-            != source["zip_sha256"]:
-        raise SystemExit("--only needs the zip the report was built from "
-                         f"({report.get('_source', {}).get('zip_sha256')}); rebuild all collections")
-    staging = work / "build"
-    if staging.exists():
-        shutil.rmtree(staging)
+    publish = work / "publish"
+    marker = publish / INCOMPLETE
+    stamp = publish / SOURCE_STAMP
+    on_disk = json.loads(stamp.read_text()).get("zip_sha256") if stamp.exists() else None
+    # A partial build must come from the zip the other collections, in the
+    # report and on disk, came from; an interrupted promotion needs a full build.
+    if only and set(only) != set(ids):
+        if marker.exists():
+            raise SystemExit(f"{marker} exists: a promotion was interrupted; rebuild all collections")
+        for what, digest in (("the report", report.get("_source", {}).get("zip_sha256")),
+                             (str(publish), on_disk)):
+            if digest != source["zip_sha256"]:
+                raise SystemExit(f"--only needs the zip {what} was built from ({digest}); "
+                                 "rebuild all collections")
+    # A fresh, private staging directory: never one that may hold other files.
+    staging = Path(tempfile.mkdtemp(prefix=".build-", dir=work))
     new = {}
-    for spec in aq.COLLECTIONS:
-        if only and spec["id"] not in only:
-            continue
-        csv = find_one(root, spec["csv_glob"])
-        build_collection(con, spec, gdb, csv, staging, new)
-    # Every requested collection passed: promote the files and the report together.
+    try:
+        for spec in aq.COLLECTIONS:
+            if only and spec["id"] not in only:
+                continue
+            csv = find_one(root, spec["csv_glob"])
+            build_collection(con, spec, gdb, csv, staging, new)
+    except BaseException:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+    # Every requested collection passed: promote the files and the report
+    # together. The marker stays until both are in place, and tools/upload_data.py
+    # and partial builds refuse a publish dir that carries it.
+    report.update(new)
+    report["_source"] = source
+    tmp_report = report_path.with_suffix(".json.tmp")
+    tmp_report.write_text(json.dumps(report, indent=1, default=str) + "\n")
+    publish.mkdir(parents=True, exist_ok=True)
+    marker.write_text(source["zip_sha256"] + "\n")
     for cid in new:
-        dest = work / "publish" / cid
+        dest = publish / cid
         dest.mkdir(parents=True, exist_ok=True)
         for f in (staging / cid).iterdir():
             f.replace(dest / f.name)
+    tmp_report.replace(report_path)
+    stamp.write_text(json.dumps(source) + "\n")
+    marker.unlink()
     shutil.rmtree(staging)
-    report.update(new)
-    report["_source"] = source
-    report_path.write_text(json.dumps(report, indent=1, default=str) + "\n")
     print(f"wrote {report_path}")
 
 
