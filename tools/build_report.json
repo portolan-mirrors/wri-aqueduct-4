@@ -2889,6 +2889,11 @@
   "sentinel_9999": {
    "bws_raw": 1334,
    "bwd_raw": 1334
+  },
+  "source": {
+   "zip": "aqueduct-4-0-water-risk-data.zip",
+   "zip_sha256": "bd3ed2bce88d6ff1b89191632ad134a2436e1e1d49599382f23a04d513624fc3",
+   "zip_size": 261527511
   }
  },
  "baseline-monthly": {
@@ -5016,6 +5021,11 @@
    "bwd_11_raw": 414,
    "bws_12_raw": 387,
    "bwd_12_raw": 387
+  },
+  "source": {
+   "zip": "aqueduct-4-0-water-risk-data.zip",
+   "zip_sha256": "bd3ed2bce88d6ff1b89191632ad134a2436e1e1d49599382f23a04d513624fc3",
+   "zip_size": 261527511
   }
  },
  "future-annual": {
@@ -8030,6 +8040,11 @@
    "pes30_wd_x_r": 375,
    "pes50_wd_x_r": 412,
    "pes80_wd_x_r": 414
+  },
+  "source": {
+   "zip": "aqueduct-4-0-water-risk-data.zip",
+   "zip_sha256": "bd3ed2bce88d6ff1b89191632ad134a2436e1e1d49599382f23a04d513624fc3",
+   "zip_size": 261527511
   }
  }
 }

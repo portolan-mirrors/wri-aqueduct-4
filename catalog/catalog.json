@@ -7,7 +7,7 @@
   "id": "wri-aqueduct-4",
   "title": "WRI Aqueduct 4.0 water risk indicators",
   "description": "Mirror of the [World Resources Institute (WRI)](https://www.wri.org/aqueduct) Aqueduct 4.0 global water risk indicators: baseline annual, baseline monthly and future (2030, 2050, 2080) projections for HydroBASINS level 6 sub-basins, as GeoParquet with PMTiles map tiles and data-driven styles. Converted from WRI's [data download](https://www.wri.org/data/aqueduct-global-maps-40-data) with values unchanged, under CC BY 4.0. Start with the [agent guide](AGENTS.md).",
-  "updated": "2026-12-24T21:57:00Z",
+  "updated": "2026-12-24T22:39:55Z",
   "links": [
     {
       "rel": "root",
