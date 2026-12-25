@@ -70,9 +70,11 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
     # As frame.py does: shift a frame that crosses the world edge back
     # inside, keeping its shape; only one wider than the world is clamped.
     half = math.pi * R
+    clamped = False
     for lo, hi, axis in ((x0, x1, "x"), (y0, y1, "y")):
         if hi - lo > 2 * half:
             lo, hi = -half, half
+            clamped = clamped or axis == "x"
         elif hi > half:
             lo, hi = lo - (hi - half), half
         elif lo < -half:
@@ -81,6 +83,13 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
             x0, x1 = lo, hi
         else:
             y0, y1 = lo, hi
+    # A frame clamped to the world's width (the margin pushed it past the
+    # antimeridian) is no longer 3:2 (about 1.36:1): trim its height back
+    # around the centre. Only then: a frame short of 3:2 because max_context
+    # capped the padding of a tall bbox keeps all of its data.
+    if clamped and (x1 - x0) / (y1 - y0) < target:
+        cy, half_h = (y0 + y1) / 2, (x1 - x0) / target / 2
+        y0, y1 = cy - half_h, cy + half_h
     return inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1)
 
 

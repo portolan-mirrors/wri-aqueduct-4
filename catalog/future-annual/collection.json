@@ -94,7 +94,7 @@
         "visual"
       ],
       "file:size": 94272979,
-      "file:checksum": "1220563302f2dbbbad8a11b493a844e1d497e282711267c1c2f03bda807979124138",
+      "file:checksum": "12207bb7c30734e2fae66d360938f0d382f16783b7d3b477b0e882228cd1cc215256",
       "pmtiles:layers": [
         "future-annual"
       ]
@@ -152,8 +152,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 432164,
-      "file:checksum": "12201c2715fe09c4ee2f568ee636a526ad80267e808e28a352067b8688a792891638"
+      "file:size": 417413,
+      "file:checksum": "12209cc46c0c0d3f7c16d33580a4cbb8d66dd0e96031e090b988124943fc1d08db84"
     },
     "source": {
       "href": "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip",
